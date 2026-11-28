@@ -67,7 +67,11 @@ python tools/scan.py 手册.docx          # 需要可选安装 python-docx
 ### 3. 当依赖
 
 ```bash
+# 直连
 curl -O https://raw.githubusercontent.com/heyuan29171/feg/main/dist/lexicon.json
+
+# 国内可用的 CDN
+curl -O https://cdn.jsdelivr.net/gh/heyuan29171/feg@main/dist/lexicon.json
 ```
 
 结构：
