@@ -1,0 +1,136 @@
+{
+  "id": "zh-contrast",
+  "name": "对举排比",
+  "summary": "先立一个假靶子，再打掉它。靶子是自己扎的，所以永远打得赢。",
+  "items": [
+    {
+      "id": "contr-not-x-but-y",
+      "pattern": "不是[^。！？\\n]{1,24}(?:而是|，是)",
+      "type": "regex",
+      "label": "不是……而是……",
+      "severity": "high",
+      "why": "中文 AI 文本第一高频句式。前半句否定的是没人提过的观点。",
+      "fix": "只保留后半句的正面陈述。"
+    },
+    {
+      "id": "contr-not-x-but-y2",
+      "pattern": "并非[^。！？\\n]{1,24}而是",
+      "type": "regex",
+      "label": "并非……而是……",
+      "severity": "high",
+      "why": "同上，换文言词。",
+      "fix": "只保留正面陈述。"
+    },
+    {
+      "id": "contr-not-only",
+      "pattern": "(?:不仅|不但)[^。！？\\n]{1,24}(?:而且|更|还|也)",
+      "type": "regex",
+      "label": "不仅……而且……",
+      "severity": "high",
+      "why": "递进是假的，两件事通常只是并列，硬造成层层加码。",
+      "fix": "拆成两句，或只留更实的那一件。"
+    },
+    {
+      "id": "contr-not-just",
+      "pattern": "不只是[^。！？\\n]{1,20}(?:还|更|也|而是)",
+      "type": "regex",
+      "label": "不只是……还……",
+      "severity": "medium",
+      "why": "「不只是」后面那半句往往才是重点，前半句可以整段删。",
+      "fix": "直接写后半句。"
+    },
+    {
+      "id": "contr-not-just2",
+      "pattern": "不仅仅是",
+      "type": "literal",
+      "severity": "medium",
+      "why": "同源句式，多用于抬高意义。",
+      "fix": "删掉，写实际内容。"
+    },
+    {
+      "id": "contr-both-and",
+      "pattern": "既[^。！？\\n]{1,20}又[^。！？\\n]{1,12}",
+      "type": "regex",
+      "label": "既……又……",
+      "severity": "medium",
+      "why": "两头都占，通常两头都不具体。",
+      "fix": "选一头写透。"
+    },
+    {
+      "id": "contr-one-side",
+      "pattern": "一方面[^。！？\\n]{1,30}另一方面",
+      "type": "regex",
+      "label": "一方面……另一方面……",
+      "severity": "high",
+      "why": "成对出现的平衡术，两边各写一句等于没说。",
+      "fix": "只写有依据的那一面。"
+    },
+    {
+      "id": "contr-rather-say",
+      "pattern": "与其说[^。！？\\n]{1,24}不如说",
+      "type": "regex",
+      "label": "与其说……不如说……",
+      "severity": "high",
+      "why": "修辞上的自我修正，读者得不到新信息，只得到姿态。",
+      "fix": "直接写「不如说」后面的内容。"
+    },
+    {
+      "id": "contr-surface-actual",
+      "pattern": "表面上?是[^。！？\\n]{1,20}实际上?是",
+      "type": "regex",
+      "label": "表面上是……实际上是……",
+      "severity": "high",
+      "why": "制造洞察感的标准动作，两半都不需要证据。",
+      "fix": "只写实际的那句，并给出能看到的依据。"
+    },
+    {
+      "id": "contr-both-need",
+      "pattern": "既要[^。！？\\n]{1,20}也要",
+      "type": "regex",
+      "label": "既要……也要……",
+      "severity": "medium",
+      "why": "要求两端兼顾，往往意味着没有任何取舍。",
+      "fix": "写清先做哪个、放弃什么。"
+    },
+    {
+      "id": "contr-real-x",
+      "pattern": "真正的[^，。！？\\n]{1,10}不是",
+      "type": "regex",
+      "label": "真正的……不是……",
+      "severity": "high",
+      "why": "先定义一个假的正统，再宣布自己掌握真正的版本。",
+      "fix": "删掉「真正的」，直接说判断。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "contr-not-only-but",
+      "pattern": "这?不仅仅是[^。！？\\n]{1,20}更是",
+      "type": "regex",
+      "label": "这不仅仅是……更是……",
+      "severity": "high",
+      "why": "拔高一层再拔高一层，两层都没有证据。",
+      "fix": "保留事实判断，删掉拔高层。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "contr-last-compete",
+      "pattern": "最后(?:比拼|决定|考验)的(?:是|还是)",
+      "type": "regex",
+      "label": "最后比拼的是……",
+      "severity": "high",
+      "why": "用「最后」制造终极感，实际只是个人观点。",
+      "fix": "直接说决定因素。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "contr-from-x-to-y",
+      "pattern": "从[^，。！？\\n]{1,8}到[^，。！？\\n]{1,8}再到",
+      "type": "regex",
+      "label": "从……到……再到……",
+      "severity": "medium",
+      "why": "虚假范围，两端常常没有可比关系。",
+      "fix": "确认两端同属一个尺度，否则删。",
+      "source": "speak-human-tw"
+    }
+  ]
+}

@@ -1,0 +1,284 @@
+{
+  "id": "zh-connective",
+  "name": "连接过渡",
+  "summary": "用一根通用管子把两句话接起来。管子本身不承载信息，删掉之后意思不少一个字。",
+  "items": [
+    {
+      "id": "conn-notably",
+      "pattern": "值得注意的是",
+      "type": "literal",
+      "severity": "high",
+      "why": "替读者判断「这句重要」。重要不重要，读者读了自然知道。",
+      "fix": "删掉四个字，直接写那句话。"
+    },
+    {
+      "id": "conn-need-note",
+      "pattern": "需要指出的是",
+      "type": "literal",
+      "severity": "high",
+      "why": "同上，只是换了个更官腔的说法。",
+      "fix": "删掉，或换成「这里有个问题：」并给出具体问题。"
+    },
+    {
+      "id": "conn-easy-see",
+      "pattern": "不难看出",
+      "type": "literal",
+      "severity": "high",
+      "why": "「不难」是替读者保证难度，属于废话。",
+      "fix": "删掉，写结论和依据。"
+    },
+    {
+      "id": "conn-thus-seen",
+      "pattern": "由此可见",
+      "type": "literal",
+      "severity": "high",
+      "why": "典型的推理连接词，后面往往并没有真正的推理。",
+      "fix": "换成「所以」或直接删。"
+    },
+    {
+      "id": "conn-in-summary",
+      "pattern": "综上所述",
+      "type": "literal",
+      "severity": "high",
+      "why": "公文腔收尾，前面通常已经说过一遍。",
+      "fix": "删掉整句；要收尾就写一句新的判断。"
+    },
+    {
+      "id": "conn-all-in-all",
+      "pattern": "总而言之",
+      "type": "literal",
+      "severity": "high",
+      "why": "同上。",
+      "fix": "删掉。"
+    },
+    {
+      "id": "conn-on-whole",
+      "pattern": "总的来说",
+      "type": "literal",
+      "severity": "medium",
+      "why": "口头上成立，落到书面往往是在掩饰前面没说到点上。",
+      "fix": "删掉，或换成「大体上」并给出例外。"
+    },
+    {
+      "id": "conn-anyway",
+      "pattern": "总之",
+      "type": "literal",
+      "severity": "high",
+      "why": "三个字换一次总结，等于承认上面没收住。",
+      "fix": "删掉。"
+    },
+    {
+      "id": "conn-worth-mentioning",
+      "pattern": "值得一提的是",
+      "type": "literal",
+      "severity": "high",
+      "why": "和「值得注意的是」同源，还多一层施恩感。",
+      "fix": "删掉。"
+    },
+    {
+      "id": "conn-more-important",
+      "pattern": "更重要的是",
+      "type": "literal",
+      "severity": "medium",
+      "why": "已经用「重要」排过一次序，再排一次说明顺序是编的。",
+      "fix": "直接写后者，让位置本身承担强调。"
+    },
+    {
+      "id": "conn-more-crucial",
+      "pattern": "更关键的是",
+      "type": "literal",
+      "severity": "medium",
+      "why": "同上，换成「关键」还是一样。",
+      "fix": "直接写。"
+    },
+    {
+      "id": "conn-at-same-time",
+      "pattern": "与此同时",
+      "type": "literal",
+      "severity": "medium",
+      "why": "四字换来一个模糊的时间关系，读者并不知道是同一周还是同一年。",
+      "fix": "写具体时间：「同一个月里」「第二周」。"
+    },
+    {
+      "id": "conn-however-start",
+      "pattern": "然而",
+      "type": "literal",
+      "severity": "low",
+      "why": "本身不算错，但 AI 几乎每段转折都用它，形成固定节奏。",
+      "fix": "换「但」「不过」，或把转折写进句子里。"
+    },
+    {
+      "id": "conn-besides",
+      "pattern": "此外",
+      "type": "literal",
+      "severity": "low",
+      "why": "列举时高频出现，本质是清单在假装成文章。",
+      "fix": "能并列就并列，不能并列就分节。"
+    },
+    {
+      "id": "conn-with-development",
+      "pattern": "随着[^，。！？\\n]{1,16}(?:的)?(?:快速|不断|持续)?(?:发展|普及|进步|到来|推广|深入)",
+      "type": "regex",
+      "label": "随着……的发展",
+      "severity": "high",
+      "why": "时代开场白，任何主题都能套。",
+      "fix": "换成具体变化和年份：「2024 年接口开放之后，……」"
+    },
+    {
+      "id": "conn-nowadays",
+      "pattern": "在当今",
+      "type": "literal",
+      "severity": "high",
+      "why": "「当今」不是一个能落地的坐标。",
+      "fix": "写年份或写事件。"
+    },
+    {
+      "id": "conn-recent-years",
+      "pattern": "近年来",
+      "type": "literal",
+      "severity": "medium",
+      "why": "同上，模糊到无法核验。",
+      "fix": "换成「2023 年以后」这类具体范围。"
+    },
+    {
+      "id": "conn-in-background",
+      "pattern": "在[^，。！？\\n]{1,14}的背景下",
+      "type": "regex",
+      "label": "在……的背景下",
+      "severity": "high",
+      "why": "先搭一个虚假的场景，再往里面放结论。",
+      "fix": "删掉背景，直接写发生了什么。"
+    },
+    {
+      "id": "conn-the-reason-is",
+      "pattern": "之所以[^。！？\\n]{1,24}是因为",
+      "type": "regex",
+      "label": "之所以……是因为",
+      "severity": "high",
+      "why": "自问自答的变体，把因果包装成悬念。",
+      "fix": "写成「A，因为 B」或直接给原因。"
+    },
+    {
+      "id": "conn-in-this-era",
+      "pattern": "在(?:这个|这样一个|如今这个)[^，。！？\\n]{1,14}的(?:时代|环境|浪潮|大潮|节点)",
+      "type": "regex",
+      "label": "在……的时代",
+      "severity": "high",
+      "why": "和「随着……发展」同一套宏大叙事。",
+      "fix": "删掉时代，写人和事。"
+    },
+    {
+      "id": "conn-from-perspective",
+      "pattern": "从[^，。！？\\n]{1,10}的角度(?:来看|看|出发)",
+      "type": "regex",
+      "label": "从……的角度来看",
+      "severity": "medium",
+      "why": "先声明视角，往往是为了回避具体判断。",
+      "fix": "直接给出那个视角下的结论。"
+    },
+    {
+      "id": "conn-on-one-hand",
+      "pattern": "一方面",
+      "type": "literal",
+      "severity": "medium",
+      "why": "开了「一方面」就必须有「另一方面」，于是被迫凑第二条。",
+      "fix": "只写站得住的那一面。"
+    },
+    {
+      "id": "conn-undeniably",
+      "pattern": "不可否认的是|毋庸置疑的是",
+      "type": "regex",
+      "label": "不可否认的是",
+      "severity": "high",
+      "why": "先封住反驳，再给一句并没人反驳的话。",
+      "fix": "删掉。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "conn-not-ignorable",
+      "pattern": "不容忽视",
+      "type": "literal",
+      "severity": "high",
+      "why": "同上，指令读者不得忽略，却不给理由。",
+      "fix": "删掉，写具体影响。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "conn-admittedly",
+      "pattern": "诚然",
+      "type": "literal",
+      "severity": "medium",
+      "why": "让步句起手式，后面必定接一个转折。",
+      "fix": "删掉，直接写转折后的判断。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "conn-dig-deep",
+      "pattern": "深入(?:探讨|剖析|分析)",
+      "type": "regex",
+      "label": "深入探讨",
+      "severity": "high",
+      "why": "「深入」是空承诺，正文深度与它无关。",
+      "fix": "删掉，直接讨论。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "conn-specifically",
+      "pattern": "具体(?:来说|而言)[，,]",
+      "type": "regex",
+      "label": "具体来说，",
+      "severity": "medium",
+      "why": "宣布要具体，后面常常还是概括。",
+      "fix": "删掉，把具体的部分直接写出来。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "conn-in-other-words",
+      "pattern": "换句话说",
+      "type": "literal",
+      "severity": "high",
+      "why": "同一句话的第二遍，两遍都不够准。",
+      "fix": "删掉，留更好的那一遍。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "conn-in-brief",
+      "pattern": "简而言之",
+      "type": "literal",
+      "severity": "high",
+      "why": "同「总而言之」，通常并不简。",
+      "fix": "删掉。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "conn-overall",
+      "pattern": "总体(?:来看|而言)",
+      "type": "regex",
+      "label": "总体来看",
+      "severity": "medium",
+      "why": "和「总的来说」同类。",
+      "fix": "删掉，或给出例外。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "conn-core-is",
+      "pattern": "核心在于|关键在于",
+      "type": "regex",
+      "label": "核心在于",
+      "severity": "high",
+      "why": "宣布找到了核心，通常只是换了个说法。",
+      "fix": "直接说。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "conn-in-process",
+      "pattern": "在(?:此|这个)过程中",
+      "type": "regex",
+      "label": "在这个过程中",
+      "severity": "high",
+      "why": "过程没有被命名，只是给下一句搭个台。",
+      "fix": "写清是哪个过程。",
+      "source": "shuorenhua"
+    }
+  ]
+}

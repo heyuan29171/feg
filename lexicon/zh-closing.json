@@ -1,0 +1,93 @@
+{
+  "id": "zh-closing",
+  "name": "收尾套话",
+  "summary": "文章结束后再加一段告别。告别里没有一个字是新信息。",
+  "items": [
+    {
+      "id": "close-hope-helpful",
+      "pattern": "希望(?:以上|这些|本文)?(?:内容)?对(?:你|您|大家)(?:有所)?(?:帮助|用)",
+      "type": "regex",
+      "label": "希望以上内容对你有帮助",
+      "severity": "high",
+      "why": "把「有没有用」的判断交给读者，自己不下结论。",
+      "fix": "删掉整句。"
+    },
+    {
+      "id": "close-future-bright",
+      "pattern": "未来可期",
+      "type": "literal",
+      "severity": "high",
+      "why": "祝福语替代判断。",
+      "fix": "删掉。"
+    },
+    {
+      "id": "close-wait-and-see",
+      "pattern": "拭目以待",
+      "type": "literal",
+      "severity": "high",
+      "why": "同上，且暗含「现在还没有结果」。",
+      "fix": "删掉，写下一步计划。"
+    },
+    {
+      "id": "close-lets",
+      "pattern": "让我们[^。！？\\n]{0,12}",
+      "type": "regex",
+      "label": "让我们……",
+      "severity": "medium",
+      "why": "把读者拉进一个并不存在的共同体。",
+      "fix": "删掉，或换成第二人称祈使句。"
+    },
+    {
+      "id": "close-above-is",
+      "pattern": "以上就是",
+      "type": "literal",
+      "severity": "high",
+      "why": "宣布结束，等于承认没有结尾能力。",
+      "fix": "删掉。"
+    },
+    {
+      "id": "close-all-content",
+      "pattern": "的全部内容",
+      "type": "literal",
+      "severity": "medium",
+      "why": "通常是「以上就是……的全部内容」的后半截。",
+      "fix": "删掉。"
+    },
+    {
+      "id": "close-thanks-read",
+      "pattern": "感谢(?:您的)?阅读",
+      "type": "regex",
+      "label": "感谢阅读",
+      "severity": "medium",
+      "why": "读者还没走，先道别。",
+      "fix": "删掉。"
+    },
+    {
+      "id": "close-together-expect",
+      "pattern": "一起期待",
+      "type": "literal",
+      "severity": "medium",
+      "why": "拉读者共同等待一个没有承诺的结果。",
+      "fix": "删掉。"
+    },
+    {
+      "id": "close-better-future",
+      "pattern": "美好(?:的)?未来|携手(?:共进|前行)",
+      "type": "regex",
+      "label": "美好未来 / 携手共进",
+      "severity": "high",
+      "why": "口号收尾，常见于 AI 写的申报材料和宣传稿。",
+      "fix": "删掉，写已经完成的事。"
+    },
+    {
+      "id": "close-embrace",
+      "pattern": "与其[^。！？\\n]{0,12}不如(?:积极)?拥抱",
+      "type": "regex",
+      "label": "与其……不如积极拥抱……",
+      "severity": "high",
+      "why": "把选择包装成励志结论，回避取舍。",
+      "fix": "删掉，写清选择和代价。",
+      "source": "shuorenhua"
+    }
+  ]
+}

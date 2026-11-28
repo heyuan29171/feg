@@ -1,0 +1,195 @@
+{
+  "id": "zh-engineer",
+  "name": "工程师腔",
+  "summary": "AI 在编程对话里学会的一套动作片行话：兜底、收口、落盘、根因、这一轮。把「修好了」说成「打掉问题」，把「找出来」说成「抠出来」。",
+  "items": [
+    {
+      "id": "eng-bottom",
+      "pattern": "兜底",
+      "type": "literal",
+      "severity": "high",
+      "why": "技术语境里有时是实义（兜底逻辑）；在普通句子中出现，多半是姿态。",
+      "fix": "写清保底处理了什么条件。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "eng-steady-bottom",
+      "pattern": "稳稳(?:地)?兜住",
+      "type": "regex",
+      "label": "稳稳兜住",
+      "severity": "high",
+      "why": "「稳稳」是情绪修饰，不是可靠性指标。",
+      "fix": "换成「处理好」，或给可用性数据。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "eng-close",
+      "pattern": "收口",
+      "type": "literal",
+      "severity": "high",
+      "why": "把「收尾」说成工程动作，暗示有边界要缝。",
+      "fix": "用「收尾」「结束」。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "eng-narrow",
+      "pattern": "收窄",
+      "type": "literal",
+      "severity": "medium",
+      "why": "同上，多用于描述排查过程。",
+      "fix": "用「缩小范围」。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "eng-land",
+      "pattern": "落盘",
+      "type": "literal",
+      "severity": "medium",
+      "why": "技术场景属实义（写入磁盘）；形容抽象动作时是行话。",
+      "fix": "写「保存到哪个文件」。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "eng-root-cause",
+      "pattern": "根因",
+      "type": "literal",
+      "severity": "medium",
+      "why": "正式的故障术语，日常句子里用会显得像 postmortem。",
+      "fix": "用「原因」。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "eng-caliber",
+      "pattern": "口径",
+      "type": "literal",
+      "severity": "medium",
+      "why": "统计与汇报用语，聊代码时出现通常是模仿。",
+      "fix": "用「说法」「标准」。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "eng-this-round",
+      "pattern": "这一轮|这轮",
+      "type": "regex",
+      "label": "这一轮",
+      "severity": "medium",
+      "why": "把对话说成迭代，是 AI 的任务观。",
+      "fix": "用「这次」。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "eng-converge",
+      "pattern": "收敛",
+      "type": "literal",
+      "severity": "medium",
+      "why": "数学词被借来表示「差不多了」。",
+      "fix": "写收敛到什么范围。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "eng-lock",
+      "pattern": "锁住",
+      "type": "literal",
+      "severity": "low",
+      "why": "并发语义被泛化成「确定下来」。",
+      "fix": "用「固定」「确认」。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "eng-split-look",
+      "pattern": "拆开看",
+      "type": "literal",
+      "severity": "medium",
+      "why": "宣布分析动作，通常后面并不真的拆。",
+      "fix": "删掉，直接给拆解结果。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "eng-match",
+      "pattern": "对上了|坐实了",
+      "type": "regex",
+      "label": "对上了 / 坐实了",
+      "severity": "medium",
+      "why": "破案式结论，暗示有过缜密比对。",
+      "fix": "写「与日志一致」。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "eng-compact",
+      "pattern": "压实",
+      "type": "literal",
+      "severity": "medium",
+      "why": "管理话术混进技术描述。",
+      "fix": "用「确认」「落实」。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "eng-extra-cut",
+      "pattern": "补一刀",
+      "type": "literal",
+      "severity": "high",
+      "why": "给普通补充加暴力修辞。",
+      "fix": "用「再补充一点」。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "eng-brutal",
+      "pattern": "更狠|狠一点|狠狠干",
+      "type": "regex",
+      "label": "更狠 / 狠狠干",
+      "severity": "medium",
+      "why": "用力度词代替具体措施。",
+      "fix": "写「更严格」或具体做法。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "eng-kill-problem",
+      "pattern": "打掉(?:这个|那个)?问题|把问题打掉",
+      "type": "regex",
+      "label": "打掉问题",
+      "severity": "high",
+      "why": "把修复说成暴力动作，是这类腔调的签名。",
+      "fix": "用「修好」「解决」。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "eng-drift",
+      "pattern": "避免漂移",
+      "type": "literal",
+      "severity": "medium",
+      "why": "借用分布式系统的「漂移」，指代「别跑偏」。",
+      "fix": "用「别跑偏」。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "eng-dig-out",
+      "pattern": "抠出来|揪出来|捞出来",
+      "type": "regex",
+      "label": "抠出来 / 揪出来",
+      "severity": "high",
+      "why": "把定位问题写成动手抓捕。",
+      "fix": "用「找出来」「定位到」。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "eng-no-guess",
+      "pattern": "我?不(靠|瞎)?猜",
+      "type": "regex",
+      "label": "我不猜",
+      "severity": "high",
+      "why": "先声明严谨，再给结论，实际没有任何证据链。",
+      "fix": "删掉，写出你掌握的信息。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "eng-hard-write",
+      "pattern": "更硬|硬写",
+      "type": "regex",
+      "label": "更硬 / 硬写",
+      "severity": "medium",
+      "why": "用硬度比喻严格程度。",
+      "fix": "用「更死板」「直接写死」并说明原因。",
+      "source": "shuorenhua"
+    }
+  ]
+}

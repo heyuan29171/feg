@@ -1,0 +1,2321 @@
+{
+  "name": "feg",
+  "version": "0.1.0",
+  "description": "中文 AI 八股词表：用于生成负面提示词和扫描文稿。",
+  "license": "MIT",
+  "homepage": "https://github.com/heyuan29171/feg",
+  "categories": [
+    {
+      "id": "zh-connective",
+      "name": "连接过渡",
+      "summary": "用一根通用管子把两句话接起来。管子本身不承载信息，删掉之后意思不少一个字。",
+      "items": [
+        {
+          "id": "conn-notably",
+          "pattern": "值得注意的是",
+          "type": "literal",
+          "severity": "high",
+          "why": "替读者判断「这句重要」。重要不重要，读者读了自然知道。",
+          "fix": "删掉四个字，直接写那句话。"
+        },
+        {
+          "id": "conn-need-note",
+          "pattern": "需要指出的是",
+          "type": "literal",
+          "severity": "high",
+          "why": "同上，只是换了个更官腔的说法。",
+          "fix": "删掉，或换成「这里有个问题：」并给出具体问题。"
+        },
+        {
+          "id": "conn-easy-see",
+          "pattern": "不难看出",
+          "type": "literal",
+          "severity": "high",
+          "why": "「不难」是替读者保证难度，属于废话。",
+          "fix": "删掉，写结论和依据。"
+        },
+        {
+          "id": "conn-thus-seen",
+          "pattern": "由此可见",
+          "type": "literal",
+          "severity": "high",
+          "why": "典型的推理连接词，后面往往并没有真正的推理。",
+          "fix": "换成「所以」或直接删。"
+        },
+        {
+          "id": "conn-in-summary",
+          "pattern": "综上所述",
+          "type": "literal",
+          "severity": "high",
+          "why": "公文腔收尾，前面通常已经说过一遍。",
+          "fix": "删掉整句；要收尾就写一句新的判断。"
+        },
+        {
+          "id": "conn-all-in-all",
+          "pattern": "总而言之",
+          "type": "literal",
+          "severity": "high",
+          "why": "同上。",
+          "fix": "删掉。"
+        },
+        {
+          "id": "conn-anyway",
+          "pattern": "总之",
+          "type": "literal",
+          "severity": "high",
+          "why": "三个字换一次总结，等于承认上面没收住。",
+          "fix": "删掉。"
+        },
+        {
+          "id": "conn-worth-mentioning",
+          "pattern": "值得一提的是",
+          "type": "literal",
+          "severity": "high",
+          "why": "和「值得注意的是」同源，还多一层施恩感。",
+          "fix": "删掉。"
+        },
+        {
+          "id": "conn-with-development",
+          "pattern": "随着[^，。！？\\n]{1,16}(?:的)?(?:快速|不断|持续)?(?:发展|普及|进步|到来|推广|深入)",
+          "type": "regex",
+          "label": "随着……的发展",
+          "severity": "high",
+          "why": "时代开场白，任何主题都能套。",
+          "fix": "换成具体变化和年份：「2024 年接口开放之后，……」"
+        },
+        {
+          "id": "conn-nowadays",
+          "pattern": "在当今",
+          "type": "literal",
+          "severity": "high",
+          "why": "「当今」不是一个能落地的坐标。",
+          "fix": "写年份或写事件。"
+        },
+        {
+          "id": "conn-in-background",
+          "pattern": "在[^，。！？\\n]{1,14}的背景下",
+          "type": "regex",
+          "label": "在……的背景下",
+          "severity": "high",
+          "why": "先搭一个虚假的场景，再往里面放结论。",
+          "fix": "删掉背景，直接写发生了什么。"
+        },
+        {
+          "id": "conn-the-reason-is",
+          "pattern": "之所以[^。！？\\n]{1,24}是因为",
+          "type": "regex",
+          "label": "之所以……是因为",
+          "severity": "high",
+          "why": "自问自答的变体，把因果包装成悬念。",
+          "fix": "写成「A，因为 B」或直接给原因。"
+        },
+        {
+          "id": "conn-in-this-era",
+          "pattern": "在(?:这个|这样一个|如今这个)[^，。！？\\n]{1,14}的(?:时代|环境|浪潮|大潮|节点)",
+          "type": "regex",
+          "label": "在……的时代",
+          "severity": "high",
+          "why": "和「随着……发展」同一套宏大叙事。",
+          "fix": "删掉时代，写人和事。"
+        },
+        {
+          "id": "conn-undeniably",
+          "pattern": "不可否认的是|毋庸置疑的是",
+          "type": "regex",
+          "label": "不可否认的是",
+          "severity": "high",
+          "why": "先封住反驳，再给一句并没人反驳的话。",
+          "fix": "删掉。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "conn-not-ignorable",
+          "pattern": "不容忽视",
+          "type": "literal",
+          "severity": "high",
+          "why": "同上，指令读者不得忽略，却不给理由。",
+          "fix": "删掉，写具体影响。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "conn-dig-deep",
+          "pattern": "深入(?:探讨|剖析|分析)",
+          "type": "regex",
+          "label": "深入探讨",
+          "severity": "high",
+          "why": "「深入」是空承诺，正文深度与它无关。",
+          "fix": "删掉，直接讨论。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "conn-in-other-words",
+          "pattern": "换句话说",
+          "type": "literal",
+          "severity": "high",
+          "why": "同一句话的第二遍，两遍都不够准。",
+          "fix": "删掉，留更好的那一遍。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "conn-in-brief",
+          "pattern": "简而言之",
+          "type": "literal",
+          "severity": "high",
+          "why": "同「总而言之」，通常并不简。",
+          "fix": "删掉。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "conn-core-is",
+          "pattern": "核心在于|关键在于",
+          "type": "regex",
+          "label": "核心在于",
+          "severity": "high",
+          "why": "宣布找到了核心，通常只是换了个说法。",
+          "fix": "直接说。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "conn-in-process",
+          "pattern": "在(?:此|这个)过程中",
+          "type": "regex",
+          "label": "在这个过程中",
+          "severity": "high",
+          "why": "过程没有被命名，只是给下一句搭个台。",
+          "fix": "写清是哪个过程。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "conn-on-whole",
+          "pattern": "总的来说",
+          "type": "literal",
+          "severity": "medium",
+          "why": "口头上成立，落到书面往往是在掩饰前面没说到点上。",
+          "fix": "删掉，或换成「大体上」并给出例外。"
+        },
+        {
+          "id": "conn-more-important",
+          "pattern": "更重要的是",
+          "type": "literal",
+          "severity": "medium",
+          "why": "已经用「重要」排过一次序，再排一次说明顺序是编的。",
+          "fix": "直接写后者，让位置本身承担强调。"
+        },
+        {
+          "id": "conn-more-crucial",
+          "pattern": "更关键的是",
+          "type": "literal",
+          "severity": "medium",
+          "why": "同上，换成「关键」还是一样。",
+          "fix": "直接写。"
+        },
+        {
+          "id": "conn-at-same-time",
+          "pattern": "与此同时",
+          "type": "literal",
+          "severity": "medium",
+          "why": "四字换来一个模糊的时间关系，读者并不知道是同一周还是同一年。",
+          "fix": "写具体时间：「同一个月里」「第二周」。"
+        },
+        {
+          "id": "conn-recent-years",
+          "pattern": "近年来",
+          "type": "literal",
+          "severity": "medium",
+          "why": "同上，模糊到无法核验。",
+          "fix": "换成「2023 年以后」这类具体范围。"
+        },
+        {
+          "id": "conn-from-perspective",
+          "pattern": "从[^，。！？\\n]{1,10}的角度(?:来看|看|出发)",
+          "type": "regex",
+          "label": "从……的角度来看",
+          "severity": "medium",
+          "why": "先声明视角，往往是为了回避具体判断。",
+          "fix": "直接给出那个视角下的结论。"
+        },
+        {
+          "id": "conn-on-one-hand",
+          "pattern": "一方面",
+          "type": "literal",
+          "severity": "medium",
+          "why": "开了「一方面」就必须有「另一方面」，于是被迫凑第二条。",
+          "fix": "只写站得住的那一面。"
+        },
+        {
+          "id": "conn-admittedly",
+          "pattern": "诚然",
+          "type": "literal",
+          "severity": "medium",
+          "why": "让步句起手式，后面必定接一个转折。",
+          "fix": "删掉，直接写转折后的判断。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "conn-specifically",
+          "pattern": "具体(?:来说|而言)[，,]",
+          "type": "regex",
+          "label": "具体来说，",
+          "severity": "medium",
+          "why": "宣布要具体，后面常常还是概括。",
+          "fix": "删掉，把具体的部分直接写出来。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "conn-overall",
+          "pattern": "总体(?:来看|而言)",
+          "type": "regex",
+          "label": "总体来看",
+          "severity": "medium",
+          "why": "和「总的来说」同类。",
+          "fix": "删掉，或给出例外。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "conn-however-start",
+          "pattern": "然而",
+          "type": "literal",
+          "severity": "low",
+          "why": "本身不算错，但 AI 几乎每段转折都用它，形成固定节奏。",
+          "fix": "换「但」「不过」，或把转折写进句子里。"
+        },
+        {
+          "id": "conn-besides",
+          "pattern": "此外",
+          "type": "literal",
+          "severity": "low",
+          "why": "列举时高频出现，本质是清单在假装成文章。",
+          "fix": "能并列就并列，不能并列就分节。"
+        }
+      ]
+    },
+    {
+      "id": "zh-structure",
+      "name": "结构八股",
+      "summary": "用同一副骨架套所有内容：先摆三点、每段一小结、末尾再总结。骨架越整齐，内容越像填空。",
+      "items": [
+        {
+          "id": "struct-ordinal-cn",
+          "pattern": "第[一二三四五六七八九十][，、]",
+          "type": "regex",
+          "label": "第一，第二，",
+          "severity": "high",
+          "why": "中文书面里最生硬的排序方式，常见于 AI 生成的说明书。",
+          "fix": "分节或用小标题，不要在句子里数数。"
+        },
+        {
+          "id": "struct-qiyi",
+          "pattern": "其[一二三][，、是]",
+          "type": "regex",
+          "label": "其一、其二",
+          "severity": "high",
+          "why": "文言残留，和现代说明文混在一起会显得假。",
+          "fix": "删掉，或改成正常并列句。"
+        },
+        {
+          "id": "struct-summarize-end",
+          "pattern": "(?:最后|总之|整体来看|回过头看)[^。！？\\n]{0,6}(?:总结|回顾|归纳|梳理)",
+          "type": "regex",
+          "label": "末尾再总结一遍",
+          "severity": "high",
+          "why": "总—分—总的第三段，删掉不影响任何信息。",
+          "fix": "删掉整段。"
+        },
+        {
+          "id": "struct-first",
+          "pattern": "(?:^|[。；！？\\n])\\s*首先",
+          "type": "regex",
+          "label": "首先（句首）",
+          "severity": "medium",
+          "why": "序数词开篇等于宣布「下面是可枚举的」，而多数事情不可枚举。",
+          "fix": "删掉序数，让内容自己排序。"
+        },
+        {
+          "id": "struct-second",
+          "pattern": "(?:^|[。；！？\\n])\\s*其次",
+          "type": "regex",
+          "label": "其次（句首）",
+          "severity": "medium",
+          "why": "同上，配合「首先」形成固定三段。",
+          "fix": "删掉。"
+        },
+        {
+          "id": "struct-step-header",
+          "pattern": "操作步骤[：:]",
+          "type": "regex",
+          "label": "操作步骤：",
+          "severity": "medium",
+          "why": "每节都用同一句开场，节与节之间就没有信息差。",
+          "fix": "直接用动词开头写第一步。"
+        },
+        {
+          "id": "struct-colon-heading",
+          "pattern": "^(?:步骤|方法|要点|注意|说明|小结|总结)[一二三四五六七八九十\\d]*[：:]",
+          "type": "regex",
+          "label": "冒号小标题（要点：）",
+          "severity": "medium",
+          "why": "每段一个冒号标题，是把文章降级成 PPT。",
+          "fix": "写完整句子，或真的做成标题层级。"
+        },
+        {
+          "id": "struct-count-colon",
+          "pattern": "(?:两|三|四|五|六|几)(?:件|样|块|个|页|条|点|步)[^。！？\\n]{0,6}[：:]",
+          "type": "regex",
+          "label": "数量加冒号（三件事：）",
+          "severity": "medium",
+          "why": "先报数量再列举，是为了让顺序看起来有设计。",
+          "fix": "直接列举，数量读者会自己数。"
+        },
+        {
+          "id": "struct-section-summary",
+          "pattern": "(?:小结|本节总结|本章总结)[：:]",
+          "type": "regex",
+          "label": "每节小结",
+          "severity": "medium",
+          "why": "小节本来就不长，再加小结是重复。",
+          "fix": "删掉小结，把要点并回正文。"
+        },
+        {
+          "id": "struct-last",
+          "pattern": "(?:^|[。；！？\\n])\\s*最后[，,]",
+          "type": "regex",
+          "label": "最后，（句首）",
+          "severity": "low",
+          "why": "三段式的收口，常接一句无关紧要的补充。",
+          "fix": "删掉，或换成真正最后发生的事。"
+        },
+        {
+          "id": "struct-three-parallel",
+          "pattern": "[^，。！？\\n]{2,8}，[^，。！？\\n]{2,8}，[^，。！？\\n]{2,8}[。！]",
+          "type": "regex",
+          "label": "三段式排比（短句三连）",
+          "severity": "low",
+          "why": "三个同结构短句连用是 AI 最明显的节奏指纹，但正常写作也会出现，需人工判断。",
+          "fix": "留两句，或把其中一句展开成具体的事。"
+        }
+      ]
+    },
+    {
+      "id": "zh-contrast",
+      "name": "对举排比",
+      "summary": "先立一个假靶子，再打掉它。靶子是自己扎的，所以永远打得赢。",
+      "items": [
+        {
+          "id": "contr-not-x-but-y",
+          "pattern": "不是[^。！？\\n]{1,24}(?:而是|，是)",
+          "type": "regex",
+          "label": "不是……而是……",
+          "severity": "high",
+          "why": "中文 AI 文本第一高频句式。前半句否定的是没人提过的观点。",
+          "fix": "只保留后半句的正面陈述。"
+        },
+        {
+          "id": "contr-not-x-but-y2",
+          "pattern": "并非[^。！？\\n]{1,24}而是",
+          "type": "regex",
+          "label": "并非……而是……",
+          "severity": "high",
+          "why": "同上，换文言词。",
+          "fix": "只保留正面陈述。"
+        },
+        {
+          "id": "contr-not-only",
+          "pattern": "(?:不仅|不但)[^。！？\\n]{1,24}(?:而且|更|还|也)",
+          "type": "regex",
+          "label": "不仅……而且……",
+          "severity": "high",
+          "why": "递进是假的，两件事通常只是并列，硬造成层层加码。",
+          "fix": "拆成两句，或只留更实的那一件。"
+        },
+        {
+          "id": "contr-one-side",
+          "pattern": "一方面[^。！？\\n]{1,30}另一方面",
+          "type": "regex",
+          "label": "一方面……另一方面……",
+          "severity": "high",
+          "why": "成对出现的平衡术，两边各写一句等于没说。",
+          "fix": "只写有依据的那一面。"
+        },
+        {
+          "id": "contr-rather-say",
+          "pattern": "与其说[^。！？\\n]{1,24}不如说",
+          "type": "regex",
+          "label": "与其说……不如说……",
+          "severity": "high",
+          "why": "修辞上的自我修正，读者得不到新信息，只得到姿态。",
+          "fix": "直接写「不如说」后面的内容。"
+        },
+        {
+          "id": "contr-surface-actual",
+          "pattern": "表面上?是[^。！？\\n]{1,20}实际上?是",
+          "type": "regex",
+          "label": "表面上是……实际上是……",
+          "severity": "high",
+          "why": "制造洞察感的标准动作，两半都不需要证据。",
+          "fix": "只写实际的那句，并给出能看到的依据。"
+        },
+        {
+          "id": "contr-real-x",
+          "pattern": "真正的[^，。！？\\n]{1,10}不是",
+          "type": "regex",
+          "label": "真正的……不是……",
+          "severity": "high",
+          "why": "先定义一个假的正统，再宣布自己掌握真正的版本。",
+          "fix": "删掉「真正的」，直接说判断。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "contr-not-only-but",
+          "pattern": "这?不仅仅是[^。！？\\n]{1,20}更是",
+          "type": "regex",
+          "label": "这不仅仅是……更是……",
+          "severity": "high",
+          "why": "拔高一层再拔高一层，两层都没有证据。",
+          "fix": "保留事实判断，删掉拔高层。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "contr-last-compete",
+          "pattern": "最后(?:比拼|决定|考验)的(?:是|还是)",
+          "type": "regex",
+          "label": "最后比拼的是……",
+          "severity": "high",
+          "why": "用「最后」制造终极感，实际只是个人观点。",
+          "fix": "直接说决定因素。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "contr-not-just",
+          "pattern": "不只是[^。！？\\n]{1,20}(?:还|更|也|而是)",
+          "type": "regex",
+          "label": "不只是……还……",
+          "severity": "medium",
+          "why": "「不只是」后面那半句往往才是重点，前半句可以整段删。",
+          "fix": "直接写后半句。"
+        },
+        {
+          "id": "contr-not-just2",
+          "pattern": "不仅仅是",
+          "type": "literal",
+          "severity": "medium",
+          "why": "同源句式，多用于抬高意义。",
+          "fix": "删掉，写实际内容。"
+        },
+        {
+          "id": "contr-both-and",
+          "pattern": "既[^。！？\\n]{1,20}又[^。！？\\n]{1,12}",
+          "type": "regex",
+          "label": "既……又……",
+          "severity": "medium",
+          "why": "两头都占，通常两头都不具体。",
+          "fix": "选一头写透。"
+        },
+        {
+          "id": "contr-both-need",
+          "pattern": "既要[^。！？\\n]{1,20}也要",
+          "type": "regex",
+          "label": "既要……也要……",
+          "severity": "medium",
+          "why": "要求两端兼顾，往往意味着没有任何取舍。",
+          "fix": "写清先做哪个、放弃什么。"
+        },
+        {
+          "id": "contr-from-x-to-y",
+          "pattern": "从[^，。！？\\n]{1,8}到[^，。！？\\n]{1,8}再到",
+          "type": "regex",
+          "label": "从……到……再到……",
+          "severity": "medium",
+          "why": "虚假范围，两端常常没有可比关系。",
+          "fix": "确认两端同属一个尺度，否则删。",
+          "source": "speak-human-tw"
+        }
+      ]
+    },
+    {
+      "id": "zh-purpose",
+      "name": "目的论",
+      "summary": "给每个动作补一句「这是为了……」，于是所有东西都显得有设计。设计是否存在，无人核对。",
+      "items": [
+        {
+          "id": "purp-is-for",
+          "pattern": "是为了",
+          "type": "literal",
+          "severity": "high",
+          "why": "万能解释器，后面接什么都成立，因此什么也没解释。",
+          "fix": "写清这个动作解决了哪个具体问题。"
+        },
+        {
+          "id": "purp-purpose-is",
+          "pattern": "目的是",
+          "type": "literal",
+          "severity": "high",
+          "why": "同上，更书面。",
+          "fix": "换成「要解决的是……」并给出可观察的现象。"
+        },
+        {
+          "id": "purp-intend",
+          "pattern": "意在",
+          "type": "literal",
+          "severity": "high",
+          "why": "猜作者意图，读者无法验证。",
+          "fix": "写实际发生了什么。"
+        },
+        {
+          "id": "purp-aims",
+          "pattern": "旨在",
+          "type": "literal",
+          "severity": "high",
+          "why": "公文词，用在产品文档里尤其空。",
+          "fix": "删掉，直接写功能。"
+        },
+        {
+          "id": "purp-so-designed",
+          "pattern": "之所以[^。！？\\n]{1,16}设计",
+          "type": "regex",
+          "label": "之所以这样设计",
+          "severity": "high",
+          "why": "先夸自己考虑周全，再补理由；理由通常是事后编的。",
+          "fix": "删掉这句，只留遇到的具体问题。"
+        },
+        {
+          "id": "purp-for-sake-of",
+          "pattern": "为的是",
+          "type": "literal",
+          "severity": "medium",
+          "why": "和「是为了」同类，略口语。",
+          "fix": "删掉，写结果。"
+        },
+        {
+          "id": "purp-just-to",
+          "pattern": "就是为了",
+          "type": "literal",
+          "severity": "medium",
+          "why": "强调唯一目的，通常并不唯一。",
+          "fix": "删掉「就是」，写清做法。"
+        },
+        {
+          "id": "purp-this-way",
+          "pattern": "这样一来[，,]",
+          "type": "regex",
+          "label": "这样一来，",
+          "severity": "medium",
+          "why": "用来衔接一个顺理成章的推论，而推论经常不成立。",
+          "fix": "换成实际结果：「结果 X 从 3 秒降到 0.4 秒。」"
+        },
+        {
+          "id": "purp-pros-cons",
+          "pattern": "(?:好处是|优点是)[^。！？\\n]{0,30}(?:坏处是|缺点是)",
+          "type": "regex",
+          "label": "好处是……坏处是……",
+          "severity": "medium",
+          "why": "每段都做利弊分析，是把判断权推给读者。",
+          "fix": "给出你的选择，以及选择的代价。"
+        }
+      ]
+    },
+    {
+      "id": "zh-pseudo-human",
+      "name": "伪人味",
+      "summary": "AI 学到的「像真人」等于「有过血泪、爱说大白话」。于是每篇都有一个虚构的苦主，以及一句「说白了」。",
+      "items": [
+        {
+          "id": "pseudo-truth-is",
+          "pattern": "真(?:正)?(?:做|干|写)起来(?:才|就)发现",
+          "type": "regex",
+          "label": "真做起来才发现",
+          "severity": "high",
+          "why": "假装有过实践，但后面接的通常是常识。",
+          "fix": "删掉这句，直接写发现的那件具体的事。"
+        },
+        {
+          "id": "pseudo-only-know-after",
+          "pattern": "(?:做|试|写|用)了才知道",
+          "type": "regex",
+          "label": "做了才知道",
+          "severity": "high",
+          "why": "同上，用「才知道」占一个先知的位子。",
+          "fix": "写结论，不写获得结论的过程。"
+        },
+        {
+          "id": "pseudo-looks-easy",
+          "pattern": "(?:说起来|看着|听着)简单",
+          "type": "regex",
+          "label": "说起来简单",
+          "severity": "high",
+          "why": "先承认简单再暗示难，是廉价的反转。",
+          "fix": "删掉，写难在哪。"
+        },
+        {
+          "id": "pseudo-plainly",
+          "pattern": "(?:说白了|说穿了)",
+          "type": "regex",
+          "label": "说白了 / 说穿了",
+          "severity": "high",
+          "why": "宣称要揭开真相，后面那句话并不比前面更本质。",
+          "fix": "删掉三字，直接说。"
+        },
+        {
+          "id": "pseudo-you-will-find",
+          "pattern": "你会发现",
+          "type": "literal",
+          "severity": "high",
+          "why": "替读者预演反应，作者并未见过任何读者。",
+          "fix": "删掉，写你看到的事实。"
+        },
+        {
+          "id": "pseudo-must-say",
+          "pattern": "不得不说",
+          "type": "literal",
+          "severity": "high",
+          "why": "宣告自己有话憋着，其实没有阻力。",
+          "fix": "删掉，直接说。"
+        },
+        {
+          "id": "pseudo-one-sentence",
+          "pattern": "一句话[，,]",
+          "type": "regex",
+          "label": "一句话，",
+          "severity": "high",
+          "why": "宣布要压缩，后面那句通常还是三行。",
+          "fix": "删掉，直接给那一句。"
+        },
+        {
+          "id": "pseudo-speak-human",
+          "pattern": "说人话就是",
+          "type": "literal",
+          "severity": "high",
+          "why": "先承认前面不是人话，再给一句更短的版本。",
+          "fix": "删掉前言，只留后面那句。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "pseudo-then-there-was",
+          "pattern": "(?:于是|就)有了(?:这个|现在这)",
+          "type": "regex",
+          "label": "于是有了这个项目",
+          "severity": "medium",
+          "why": "把一串因果压缩成一句顺口溜，过程全丢了。",
+          "fix": "写清是什么需求促使你这么做的。"
+        },
+        {
+          "id": "pseudo-honestly",
+          "pattern": "(?:说实话|老实说|讲真)",
+          "type": "regex",
+          "label": "说实话 / 讲真",
+          "severity": "medium",
+          "why": "后面接的往往是最没风险的一句。",
+          "fix": "删掉，或换成真的可能得罪人的那句。"
+        },
+        {
+          "id": "pseudo-dirty-work",
+          "pattern": "(?:脏活|累活|血泪)",
+          "type": "regex",
+          "label": "脏活累活 / 血泪",
+          "severity": "medium",
+          "why": "用受苦换可信度，代价为零。",
+          "fix": "写具体花了多久、卡在哪一行。"
+        },
+        {
+          "id": "pseudo-pitfalls",
+          "pattern": "(?:踩过|踩了)(?:的)?坑|踩坑",
+          "type": "regex",
+          "label": "踩过的坑",
+          "severity": "medium",
+          "why": "「坑」是一个不指认任何东西的词。",
+          "fix": "把那个坑写出来：报错原文、错误假设。"
+        },
+        {
+          "id": "pseudo-hassle",
+          "pattern": "折腾",
+          "type": "literal",
+          "severity": "medium",
+          "why": "概括一切过程的万能词。",
+          "fix": "写折腾了几天、换了几个方案。"
+        },
+        {
+          "id": "pseudo-try-think",
+          "pattern": "不妨(?:想想|试试|设想)",
+          "type": "regex",
+          "label": "不妨想想",
+          "severity": "medium",
+          "why": "邀请读者替作者完成论证。",
+          "fix": "自己把那个例子写出来。"
+        },
+        {
+          "id": "pseudo-can-be-called",
+          "pattern": "堪称",
+          "type": "literal",
+          "severity": "medium",
+          "why": "夸张的书面评价，常配一个并不成立的比喻。",
+          "fix": "删掉评价，写事实。"
+        },
+        {
+          "id": "pseudo-simply-put",
+          "pattern": "简单(?:来)?说[，,]",
+          "type": "regex",
+          "label": "简单说，",
+          "severity": "medium",
+          "why": "同上，且暗示前面说得太复杂——那前面就该删。",
+          "fix": "删掉，改前面。"
+        },
+        {
+          "id": "pseudo-anecdote",
+          "pattern": "(?:有个插曲|顺带一提|这里有个细节)",
+          "type": "regex",
+          "label": "有个插曲 / 顺带一提",
+          "severity": "medium",
+          "why": "标注「这是闲笔」，读者于是知道可以跳过。",
+          "fix": "要么并进正文，要么删。"
+        },
+        {
+          "id": "pseudo-i-just",
+          "pattern": "我(?:只)?负责[^。！？\\n]{0,10}",
+          "type": "regex",
+          "label": "我只负责……",
+          "severity": "medium",
+          "why": "先把责任范围划出来，姿态比内容多。",
+          "fix": "删掉，写负责的具体内容。",
+          "source": "shuorenhua"
+        }
+      ]
+    },
+    {
+      "id": "zh-hollow",
+      "name": "空洞判断",
+      "summary": "用最大号的词下最小的结论。词越大，越不需要证据。",
+      "items": [
+        {
+          "id": "hollow-essentially",
+          "pattern": "本质上",
+          "type": "literal",
+          "severity": "high",
+          "why": "宣称看到了本质，通常只是换了个说法。",
+          "fix": "删掉，写可观察的差别。"
+        },
+        {
+          "id": "hollow-after-all",
+          "pattern": "归根结底",
+          "type": "literal",
+          "severity": "high",
+          "why": "同上，多一层收束姿态。",
+          "fix": "删掉。"
+        },
+        {
+          "id": "hollow-in-a-sense",
+          "pattern": "从某种意义上(?:说|讲|来看)",
+          "type": "regex",
+          "label": "从某种意义上说",
+          "severity": "high",
+          "why": "先声明「某种」，再把话说满。",
+          "fix": "删掉，写清哪种意义。"
+        },
+        {
+          "id": "hollow-to-some-extent",
+          "pattern": "在一定程度上",
+          "type": "literal",
+          "severity": "high",
+          "why": "程度不明，等于免责声明。",
+          "fix": "给出范围或删掉。"
+        },
+        {
+          "id": "hollow-crucial",
+          "pattern": "至关重要",
+          "type": "literal",
+          "severity": "high",
+          "why": "重要到什么程度？没有下文。",
+          "fix": "写不做会怎样。"
+        },
+        {
+          "id": "hollow-indispensable",
+          "pattern": "不可或缺",
+          "type": "literal",
+          "severity": "high",
+          "why": "同上，四字成语代替论证。",
+          "fix": "写缺了会坏在哪。"
+        },
+        {
+          "id": "hollow-pivotal",
+          "pattern": "举足轻重",
+          "type": "literal",
+          "severity": "high",
+          "why": "同上。",
+          "fix": "删掉。"
+        },
+        {
+          "id": "hollow-empower",
+          "pattern": "赋能",
+          "type": "literal",
+          "severity": "high",
+          "why": "互联网黑话，指代一切「让……变得更好」。",
+          "fix": "写具体给了什么能力。"
+        },
+        {
+          "id": "hollow-lever",
+          "pattern": "抓手",
+          "type": "literal",
+          "severity": "high",
+          "why": "把具体动作抽象成一个权力隐喻。",
+          "fix": "写那个具体动作。"
+        },
+        {
+          "id": "hollow-loop",
+          "pattern": "闭环",
+          "type": "literal",
+          "severity": "high",
+          "why": "听起来完整，实际只表示「首尾都做了」。",
+          "fix": "写清从哪到哪。"
+        },
+        {
+          "id": "hollow-ecology",
+          "pattern": "(?:打造|构建|形成)[^。！？\\n]{0,8}生态",
+          "type": "regex",
+          "label": "打造……生态",
+          "severity": "high",
+          "why": "「生态」需要的规模，多数项目没有。",
+          "fix": "写有几个合作方、几个接口。"
+        },
+        {
+          "id": "hollow-all-round",
+          "pattern": "全方位",
+          "type": "literal",
+          "severity": "high",
+          "why": "覆盖所有方向，等于一个方向也没指。",
+          "fix": "写出覆盖的那几个方向。"
+        },
+        {
+          "id": "hollow-multi-dim",
+          "pattern": "多维度",
+          "type": "literal",
+          "severity": "high",
+          "why": "同上。",
+          "fix": "列出维度名。"
+        },
+        {
+          "id": "hollow-deep-integration",
+          "pattern": "深度融合",
+          "type": "literal",
+          "severity": "high",
+          "why": "「深度」无法测量。",
+          "fix": "写接口、数据、频率。"
+        },
+        {
+          "id": "hollow-greatly",
+          "pattern": "极大地",
+          "type": "literal",
+          "severity": "high",
+          "why": "程度副词填补缺失的数据。",
+          "fix": "给数字，或删掉。"
+        },
+        {
+          "id": "hollow-significantly",
+          "pattern": "显著地",
+          "type": "literal",
+          "severity": "high",
+          "why": "统计学术语被当形容词用，且没有检验。",
+          "fix": "给前后对比数值。"
+        },
+        {
+          "id": "hollow-effectively",
+          "pattern": "有效地",
+          "type": "literal",
+          "severity": "high",
+          "why": "「有效」需要有效性的证据。",
+          "fix": "写结果。"
+        },
+        {
+          "id": "hollow-foundation",
+          "pattern": "奠定了基础",
+          "type": "literal",
+          "severity": "high",
+          "why": "盖楼隐喻，任何东西都能成为基础。",
+          "fix": "写后来谁用了它、怎么用。"
+        },
+        {
+          "id": "hollow-strong-support",
+          "pattern": "提供了有力(?:的)?(?:支撑|保障)",
+          "type": "regex",
+          "label": "提供了有力支撑",
+          "severity": "high",
+          "why": "「有力」是自我评价。",
+          "fix": "写支撑了什么结论、数据在哪。"
+        },
+        {
+          "id": "hollow-significance",
+          "pattern": "具有(?:重要|深远)(?:的)?意义",
+          "type": "regex",
+          "label": "具有重要意义",
+          "severity": "high",
+          "why": "意义是什么，从来不写。",
+          "fix": "写对谁有用、怎么用。"
+        },
+        {
+          "id": "hollow-no-doubt",
+          "pattern": "毋庸置疑|毫无疑问",
+          "type": "regex",
+          "label": "毋庸置疑",
+          "severity": "high",
+          "why": "用「不用怀疑」代替论证，恰恰说明值得怀疑。",
+          "fix": "删掉。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "hollow-eye-catching",
+          "pattern": "令人瞩目",
+          "type": "literal",
+          "severity": "high",
+          "why": "谁在瞩目？没有主体。",
+          "fix": "删掉，保留事实。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "hollow-amazing",
+          "pattern": "令人惊叹|令人震撼",
+          "type": "regex",
+          "label": "令人惊叹",
+          "severity": "high",
+          "why": "替读者规定情绪反应。",
+          "fix": "删掉，写造成惊叹的事实。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "hollow-meaning-extraordinary",
+          "pattern": "意义非凡",
+          "type": "literal",
+          "severity": "high",
+          "why": "同上，四字评价代替意义。",
+          "fix": "写清什么意义。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "hollow-unprecedented",
+          "pattern": "前所未有|史无前例",
+          "type": "regex",
+          "label": "前所未有",
+          "severity": "high",
+          "why": "绝对化判断，需要完整的历史比较。",
+          "fix": "给对比数据，或删掉。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "hollow-key-role",
+          "pattern": "发挥着?关键(?:的)?作用",
+          "type": "regex",
+          "label": "发挥着关键作用",
+          "severity": "high",
+          "why": "「关键」和「作用」两个词都很空。",
+          "fix": "写它具体改变了什么。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "hollow-underlying-logic",
+          "pattern": "底层逻辑",
+          "type": "literal",
+          "severity": "high",
+          "why": "互联网黑话，指代「原因」。",
+          "fix": "用「原因」「原理」。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "hollow-further",
+          "pattern": "进一步",
+          "type": "literal",
+          "severity": "medium",
+          "why": "其余都留着，只加个「进一步」装作有递进。",
+          "fix": "删掉，或写清比上一步多了什么。"
+        },
+        {
+          "id": "hollow-direction",
+          "pattern": "指明了方向",
+          "type": "literal",
+          "severity": "medium",
+          "why": "方向对不对，作者不负责。",
+          "fix": "写具体的下一步。"
+        },
+        {
+          "id": "hollow-build",
+          "pattern": "打造",
+          "type": "literal",
+          "severity": "medium",
+          "why": "把「做」说成「打造」，规模立刻虚高一档。",
+          "fix": "用「做」「写」「搭」。"
+        },
+        {
+          "id": "hollow-assist",
+          "pattern": "助力",
+          "type": "literal",
+          "severity": "medium",
+          "why": "同上，且主语通常是作者自己。",
+          "fix": "写它实际做了什么。"
+        },
+        {
+          "id": "hollow-focus-on",
+          "pattern": "聚焦于|聚焦在",
+          "type": "regex",
+          "label": "聚焦于",
+          "severity": "medium",
+          "why": "宣称聚焦，往往什么都没排除。",
+          "fix": "写不做什么。"
+        },
+        {
+          "id": "hollow-fully-improve",
+          "pattern": "全面(?:提升|优化|升级)",
+          "type": "regex",
+          "label": "全面提升",
+          "severity": "medium",
+          "why": "「全面」意味着没有重点。",
+          "fix": "写提升的那一项和幅度。"
+        },
+        {
+          "id": "hollow-give-play",
+          "pattern": "充分发挥",
+          "type": "literal",
+          "severity": "medium",
+          "why": "公文腔，主语通常是「优势」「作用」。",
+          "fix": "写具体用途。"
+        },
+        {
+          "id": "hollow-solve",
+          "pattern": "有效解决",
+          "type": "literal",
+          "severity": "medium",
+          "why": "解决没解决，要看复现。",
+          "fix": "写复现步骤和结果。"
+        },
+        {
+          "id": "hollow-granularity",
+          "pattern": "颗粒度",
+          "type": "literal",
+          "severity": "medium",
+          "why": "管理黑话，指代「细到什么程度」。",
+          "fix": "用「细节程度」。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "hollow-precipitate",
+          "pattern": "沉淀(?:下来|出)?",
+          "type": "regex",
+          "label": "沉淀",
+          "severity": "medium",
+          "why": "把「积累」说成「沉淀」，暗示有长期价值。",
+          "fix": "用「积累」「记录」。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "hollow-pain-point",
+          "pattern": "痛点",
+          "type": "literal",
+          "severity": "medium",
+          "why": "指代「问题」，但听起来更值得做。",
+          "fix": "用「问题」，并写清是什么问题。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "hollow-link",
+          "pattern": "链路",
+          "type": "literal",
+          "severity": "medium",
+          "why": "把「流程」说成「链路」，显得像系统设计。",
+          "fix": "用「流程」「路径」。",
+          "source": "shuorenhua"
+        }
+      ]
+    },
+    {
+      "id": "zh-negation",
+      "name": "否定堆叠",
+      "summary": "用一连串「没有 / 不用 / 不需要」来证明清白。读者记住的是否定项，不是产品做了什么。",
+      "items": [
+        {
+          "id": "neg-no-nor",
+          "pattern": "没有[^。！？\\n]{0,14}(?:也没有|，没有)",
+          "type": "regex",
+          "label": "没有……也没有……",
+          "severity": "high",
+          "why": "两个否定并排，读者需要自己做一次换算才知道你在说什么。",
+          "fix": "改成正面陈述，或整句删掉。"
+        },
+        {
+          "id": "neg-not-nor",
+          "pattern": "不[^。！？\\n]{0,8}也不",
+          "type": "regex",
+          "label": "不……也不……",
+          "severity": "high",
+          "why": "同上。",
+          "fix": "改成正面陈述。"
+        },
+        {
+          "id": "neg-not-in-but-on",
+          "pattern": "不在[^。！？\\n]{1,16}而在",
+          "type": "regex",
+          "label": "不在……而在……",
+          "severity": "high",
+          "why": "「不是……而是……」的空间版，同一套假对手。",
+          "fix": "只写「而在」后面那句。"
+        },
+        {
+          "id": "neg-neither-nor",
+          "pattern": "既不[^。！？\\n]{1,16}也不",
+          "type": "regex",
+          "label": "既不……也不……",
+          "severity": "high",
+          "why": "双重否定表意，是 AI 中文的典型绕路。",
+          "fix": "写正面状态。"
+        },
+        {
+          "id": "neg-no-comma-no",
+          "pattern": "没有[^。！？\\n]{1,10}，没有",
+          "type": "regex",
+          "label": "没有……，没有……",
+          "severity": "high",
+          "why": "排比式否定，节奏越整齐越像模板。",
+          "fix": "合并成一句正面陈述。"
+        },
+        {
+          "id": "neg-no-need",
+          "pattern": "无需|毋须",
+          "type": "regex",
+          "label": "无需",
+          "severity": "medium",
+          "why": "说明书里高频出现，但用户真正关心的是「要做什么」。",
+          "fix": "改成「直接 X 即可」。"
+        },
+        {
+          "id": "neg-dont-need",
+          "pattern": "不用|不必",
+          "type": "regex",
+          "label": "不用 / 不必",
+          "severity": "medium",
+          "why": "同上。",
+          "fix": "改成正面操作。"
+        },
+        {
+          "id": "neg-exempt",
+          "pattern": "免去|免除",
+          "type": "regex",
+          "label": "免去",
+          "severity": "medium",
+          "why": "同一族，多见于功能介绍。",
+          "fix": "写它替代了什么。"
+        },
+        {
+          "id": "neg-no-install",
+          "pattern": "免安装",
+          "type": "literal",
+          "severity": "low",
+          "why": "单次使用没问题，连续出现说明在罗列「不需要什么」。",
+          "fix": "保留一次即可，其余删。"
+        }
+      ]
+    },
+    {
+      "id": "zh-meta",
+      "name": "元评论与自我宣告",
+      "summary": "AI 不写内容，先写「关于内容的话」：夸问题、宣布要总结、预告分几点、最后问还需要什么。这类句子在对话里成立，落到文档里就是没删干净的草稿。",
+      "items": [
+        {
+          "id": "meta-good-question",
+          "pattern": "好问题",
+          "type": "literal",
+          "severity": "high",
+          "why": "对提问者打分，是对话模型的默认礼节。",
+          "fix": "删掉，直接回答。",
+          "source": "shuorenhua/speak-human-tw"
+        },
+        {
+          "id": "meta-youre-right",
+          "pattern": "你说(得|的)很?对",
+          "type": "regex",
+          "label": "你说得对",
+          "severity": "high",
+          "why": "先认同再输出，是模型的安全起手式。",
+          "fix": "删掉。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "meta-good-point",
+          "pattern": "这是一个(很|非常)?(好|不错)的(观点|问题|想法)",
+          "type": "regex",
+          "label": "这是一个很好的观点",
+          "severity": "high",
+          "why": "评价对方的输入，属于对话残留。",
+          "fix": "删掉。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "meta-let-me-explain",
+          "pattern": "让我(来)?(为你|给你|帮你)?(解释|说明|介绍|梳理)",
+          "type": "regex",
+          "label": "让我来为你解释",
+          "severity": "high",
+          "why": "宣布即将开始，而正文就在下一句。",
+          "fix": "删掉宣告，直接写内容。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "meta-hope-helpful",
+          "pattern": "希望(这|以上|这些)?(对你|对您)?(有所)?(帮助|用)",
+          "type": "regex",
+          "label": "希望这对你有帮助",
+          "severity": "high",
+          "why": "对话结束语，文档里没有「这次对话」。",
+          "fix": "删掉。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "meta-one-line-summary",
+          "pattern": "一句话(总结|说清楚|说完)",
+          "type": "regex",
+          "label": "一句话总结",
+          "severity": "high",
+          "why": "宣布要压缩，往往又展开一大段。",
+          "fix": "删掉，直接给那一句。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "meta-conclusion-first",
+          "pattern": "结论(先说清楚|先行|放在前面)",
+          "type": "regex",
+          "label": "结论先说清楚",
+          "severity": "high",
+          "why": "预告结构，替代了结构本身。",
+          "fix": "删掉，把结论写在第一句。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "meta-three-aspects",
+          "pattern": "(?:下面|接下来|本文)(?:将)?从[^。！？\\n]{0,6}(?:三|几|两)个方面",
+          "type": "regex",
+          "label": "下面将从三个方面",
+          "severity": "high",
+          "why": "先报菜单再上菜，且菜单常常是硬凑的。",
+          "fix": "删掉，直接进入第一点。",
+          "source": "qu-ai-wei"
+        },
+        {
+          "id": "meta-next-i-will",
+          "pattern": "接下来(我)?(将|会|要)(为你|给你)?",
+          "type": "regex",
+          "label": "接下来我将为你",
+          "severity": "high",
+          "why": "预告动作，动作本身就在下一句。",
+          "fix": "删掉。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "meta-lets-look",
+          "pattern": "让我们(一起)?(来)?(看看|走进|聊聊|拆解)",
+          "type": "regex",
+          "label": "让我们一起来看看",
+          "severity": "high",
+          "why": "把读者拉进一个并不存在的共同动作。",
+          "fix": "删掉。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "meta-i-must-say",
+          "pattern": "我必须(很)?认真地说(一句)?|我要讲一个更深",
+          "type": "regex",
+          "label": "我必须很认真地说一句",
+          "severity": "high",
+          "why": "先给话加重量，再说话。",
+          "fix": "删掉，直接说。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "meta-core-question",
+          "pattern": "你(问|说)到了(问题的)?核心",
+          "type": "regex",
+          "label": "你问到了问题的核心",
+          "severity": "high",
+          "why": "给提问者发身份认证，属于对话礼节。",
+          "fix": "删掉，直接回答。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "meta-sharp-observation",
+          "pattern": "你的(观察力|洞察力|思路)(太|很|真)(敏锐|准|绝)了?",
+          "type": "regex",
+          "label": "你的观察力太敏锐了",
+          "severity": "high",
+          "why": "夸人代替论证。",
+          "fix": "删掉。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "meta-now-i-get",
+          "pattern": "这次我(真的)?懂了",
+          "type": "regex",
+          "label": "这次我懂了，我真的懂了",
+          "severity": "high",
+          "why": "表演「终于理解」，与内容无关。",
+          "fix": "删掉。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "meta-as-ai",
+          "pattern": "作为(一个|一名)?(AI|人工智能|语言模型|大模型)",
+          "type": "regex",
+          "label": "作为一个 AI",
+          "severity": "high",
+          "why": "模型自我指认，说明这段文字没有经过人工改写。",
+          "fix": "删掉。",
+          "source": "speak-human-tw"
+        },
+        {
+          "id": "meta-other-questions",
+          "pattern": "如果(你|您)(还)?有(其他|别的|任何)(问题|疑问)",
+          "type": "regex",
+          "label": "如果你有其他问题",
+          "severity": "medium",
+          "why": "同上，客服式收尾。",
+          "fix": "删掉。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "meta-based-on-need",
+          "pattern": "基于(你的|您的)(需求|要求|描述)",
+          "type": "regex",
+          "label": "基于你的需求",
+          "severity": "medium",
+          "why": "复述任务，正文尚未开始。",
+          "fix": "删掉。",
+          "source": "qu-ai-wei"
+        },
+        {
+          "id": "meta-knowledge-cutoff",
+          "pattern": "(知识|数据)(截止|更新)到",
+          "type": "regex",
+          "label": "我的知识截止到",
+          "severity": "medium",
+          "why": "知识截止声明，属于对话免责条款。",
+          "fix": "删掉，补上真实出处。",
+          "source": "speak-human-tw"
+        }
+      ]
+    },
+    {
+      "id": "zh-unsourced",
+      "name": "无源引用",
+      "summary": "用一个不存在的主语替自己背书：研究表明、数据显示、业内人士认为。主语越权威，越查不到。",
+      "items": [
+        {
+          "id": "uns-research",
+          "pattern": "(?:研究|调查)(?:表明|显示|发现)",
+          "type": "regex",
+          "label": "研究表明",
+          "severity": "high",
+          "why": "没有研究名、年份、样本量，等于自造证据。",
+          "fix": "给出处；给不出就删掉整句判断。"
+        },
+        {
+          "id": "uns-data",
+          "pattern": "数据(?:表明|显示|证明)",
+          "type": "regex",
+          "label": "数据显示",
+          "severity": "high",
+          "why": "数据是谁统计的、覆盖什么范围，一概没有。",
+          "fix": "写数据来源、时间范围和口径。"
+        },
+        {
+          "id": "uns-experts",
+          "pattern": "(?:有)?专家(?:指出|表示|认为|建议)",
+          "type": "regex",
+          "label": "专家指出",
+          "severity": "high",
+          "why": "「专家」是复数掩护，永远指不出具体的人。",
+          "fix": "写姓名和职位；写不出就删。"
+        },
+        {
+          "id": "uns-industry",
+          "pattern": "业内人士(?:指出|表示|认为)",
+          "type": "regex",
+          "label": "业内人士认为",
+          "severity": "high",
+          "why": "同上，且「业内」范围不明。",
+          "fix": "写具体公司或人。"
+        },
+        {
+          "id": "uns-report",
+          "pattern": "据(?:报道|了解|统计)",
+          "type": "regex",
+          "label": "据报道",
+          "severity": "high",
+          "why": "省掉媒体名和时间，报道就无法核验。",
+          "fix": "写媒体名与日期。"
+        },
+        {
+          "id": "uns-commonly-known",
+          "pattern": "众所周知",
+          "type": "literal",
+          "severity": "high",
+          "why": "用「众」代替出处，把举证责任推给读者。",
+          "fix": "给出处；给不出就删。"
+        },
+        {
+          "id": "uns-generally-believed",
+          "pattern": "普遍认为|一般认为",
+          "type": "regex",
+          "label": "普遍认为",
+          "severity": "medium",
+          "why": "「普遍」无法量化。",
+          "fix": "写谁认为，或删。"
+        },
+        {
+          "id": "uns-many-cases",
+          "pattern": "大量(?:案例|研究|实践)(?:表明|显示|证明)",
+          "type": "regex",
+          "label": "大量案例表明",
+          "severity": "medium",
+          "why": "「大量」是数量修辞，不是数量。",
+          "fix": "给条数或删。"
+        },
+        {
+          "id": "uns-authorities",
+          "pattern": "权威(?:机构|人士|部门)",
+          "type": "regex",
+          "label": "权威机构",
+          "severity": "medium",
+          "why": "「权威」是自我授予的形容词。",
+          "fix": "写机构全名。"
+        },
+        {
+          "id": "uns-scholars",
+          "pattern": "学者(?:认为|指出|提出)",
+          "type": "regex",
+          "label": "学者认为",
+          "severity": "medium",
+          "why": "同学术写作里的「有人说过」。",
+          "fix": "给出文献。"
+        }
+      ]
+    },
+    {
+      "id": "zh-engineer",
+      "name": "工程师腔",
+      "summary": "AI 在编程对话里学会的一套动作片行话：兜底、收口、落盘、根因、这一轮。把「修好了」说成「打掉问题」，把「找出来」说成「抠出来」。",
+      "items": [
+        {
+          "id": "eng-bottom",
+          "pattern": "兜底",
+          "type": "literal",
+          "severity": "high",
+          "why": "技术语境里有时是实义（兜底逻辑）；在普通句子中出现，多半是姿态。",
+          "fix": "写清保底处理了什么条件。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "eng-steady-bottom",
+          "pattern": "稳稳(?:地)?兜住",
+          "type": "regex",
+          "label": "稳稳兜住",
+          "severity": "high",
+          "why": "「稳稳」是情绪修饰，不是可靠性指标。",
+          "fix": "换成「处理好」，或给可用性数据。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "eng-close",
+          "pattern": "收口",
+          "type": "literal",
+          "severity": "high",
+          "why": "把「收尾」说成工程动作，暗示有边界要缝。",
+          "fix": "用「收尾」「结束」。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "eng-extra-cut",
+          "pattern": "补一刀",
+          "type": "literal",
+          "severity": "high",
+          "why": "给普通补充加暴力修辞。",
+          "fix": "用「再补充一点」。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "eng-kill-problem",
+          "pattern": "打掉(?:这个|那个)?问题|把问题打掉",
+          "type": "regex",
+          "label": "打掉问题",
+          "severity": "high",
+          "why": "把修复说成暴力动作，是这类腔调的签名。",
+          "fix": "用「修好」「解决」。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "eng-dig-out",
+          "pattern": "抠出来|揪出来|捞出来",
+          "type": "regex",
+          "label": "抠出来 / 揪出来",
+          "severity": "high",
+          "why": "把定位问题写成动手抓捕。",
+          "fix": "用「找出来」「定位到」。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "eng-no-guess",
+          "pattern": "我?不(靠|瞎)?猜",
+          "type": "regex",
+          "label": "我不猜",
+          "severity": "high",
+          "why": "先声明严谨，再给结论，实际没有任何证据链。",
+          "fix": "删掉，写出你掌握的信息。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "eng-narrow",
+          "pattern": "收窄",
+          "type": "literal",
+          "severity": "medium",
+          "why": "同上，多用于描述排查过程。",
+          "fix": "用「缩小范围」。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "eng-land",
+          "pattern": "落盘",
+          "type": "literal",
+          "severity": "medium",
+          "why": "技术场景属实义（写入磁盘）；形容抽象动作时是行话。",
+          "fix": "写「保存到哪个文件」。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "eng-root-cause",
+          "pattern": "根因",
+          "type": "literal",
+          "severity": "medium",
+          "why": "正式的故障术语，日常句子里用会显得像 postmortem。",
+          "fix": "用「原因」。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "eng-caliber",
+          "pattern": "口径",
+          "type": "literal",
+          "severity": "medium",
+          "why": "统计与汇报用语，聊代码时出现通常是模仿。",
+          "fix": "用「说法」「标准」。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "eng-this-round",
+          "pattern": "这一轮|这轮",
+          "type": "regex",
+          "label": "这一轮",
+          "severity": "medium",
+          "why": "把对话说成迭代，是 AI 的任务观。",
+          "fix": "用「这次」。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "eng-converge",
+          "pattern": "收敛",
+          "type": "literal",
+          "severity": "medium",
+          "why": "数学词被借来表示「差不多了」。",
+          "fix": "写收敛到什么范围。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "eng-split-look",
+          "pattern": "拆开看",
+          "type": "literal",
+          "severity": "medium",
+          "why": "宣布分析动作，通常后面并不真的拆。",
+          "fix": "删掉，直接给拆解结果。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "eng-match",
+          "pattern": "对上了|坐实了",
+          "type": "regex",
+          "label": "对上了 / 坐实了",
+          "severity": "medium",
+          "why": "破案式结论，暗示有过缜密比对。",
+          "fix": "写「与日志一致」。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "eng-compact",
+          "pattern": "压实",
+          "type": "literal",
+          "severity": "medium",
+          "why": "管理话术混进技术描述。",
+          "fix": "用「确认」「落实」。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "eng-brutal",
+          "pattern": "更狠|狠一点|狠狠干",
+          "type": "regex",
+          "label": "更狠 / 狠狠干",
+          "severity": "medium",
+          "why": "用力度词代替具体措施。",
+          "fix": "写「更严格」或具体做法。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "eng-drift",
+          "pattern": "避免漂移",
+          "type": "literal",
+          "severity": "medium",
+          "why": "借用分布式系统的「漂移」，指代「别跑偏」。",
+          "fix": "用「别跑偏」。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "eng-hard-write",
+          "pattern": "更硬|硬写",
+          "type": "regex",
+          "label": "更硬 / 硬写",
+          "severity": "medium",
+          "why": "用硬度比喻严格程度。",
+          "fix": "用「更死板」「直接写死」并说明原因。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "eng-lock",
+          "pattern": "锁住",
+          "type": "literal",
+          "severity": "low",
+          "why": "并发语义被泛化成「确定下来」。",
+          "fix": "用「固定」「确认」。",
+          "source": "shuorenhua"
+        }
+      ]
+    },
+    {
+      "id": "zh-counselor",
+      "name": "咨询腔",
+      "summary": "AI 把普通回应写成心理咨询：「我在这里」「稳稳接住你」「你不是敏感，只是想太多」。动作词脱离自然对象，替对方下心理结论。和霸总腔同源，一个演强大，一个演温柔。",
+      "items": [
+        {
+          "id": "coun-here",
+          "pattern": "我(就)?在这里",
+          "type": "regex",
+          "label": "我就在这里",
+          "severity": "high",
+          "why": "承诺陪伴，与要回答的问题无关。",
+          "fix": "删掉，直接回应内容。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "coun-catch",
+          "pattern": "稳稳(?:地)?接住",
+          "type": "regex",
+          "label": "稳稳接住",
+          "severity": "high",
+          "why": "「接住」的宾语通常是情绪，动作是假的。",
+          "fix": "写具体回应。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "coun-catch-abstract",
+          "pattern": "接住(?:你|你们|大家|所有人|情绪|脆弱|委屈|需求|这份)",
+          "type": "regex",
+          "label": "接住你 / 接住情绪",
+          "severity": "high",
+          "why": "技术语境外的「接住」几乎都是这种空洞共情。",
+          "fix": "换成「回应」「处理」。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "coun-too-long",
+          "pattern": "你只是太久没",
+          "type": "regex",
+          "label": "你只是太久没被……",
+          "severity": "high",
+          "why": "替对方诊断心理状态，且没有任何依据。",
+          "fix": "删掉，不要替读者下结论。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "coun-not-sensitive",
+          "pattern": "你不是(敏感|想太多|矫情|玻璃心)",
+          "type": "regex",
+          "label": "你不是敏感，只是想太多",
+          "severity": "high",
+          "why": "用否定句安慰，实际在给对方定性。",
+          "fix": "删掉判断，只写事实。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "coun-too-sober",
+          "pattern": "你太(清醒|懂|对了)",
+          "type": "regex",
+          "label": "你太清醒了",
+          "severity": "high",
+          "why": "夸奖层替代内容。",
+          "fix": "删掉，回应观点本身。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "coun-i-understand",
+          "pattern": "这次我(真的)?懂了|我真的懂了",
+          "type": "regex",
+          "label": "这次我懂了",
+          "severity": "high",
+          "why": "表演理解，是对话模型的仪式。",
+          "fix": "删掉。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "coun-no-explain",
+          "pattern": "不用(向|跟)我解释",
+          "type": "regex",
+          "label": "不用向我解释",
+          "severity": "medium",
+          "why": "表演包容，通常出现在并不需要安抚的场合。",
+          "fix": "删掉。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "coun-no-hide",
+          "pattern": "不躲|不藏|不绕|不逃",
+          "type": "regex",
+          "label": "不躲不藏",
+          "severity": "medium",
+          "why": "用否定堆叠表决心。",
+          "fix": "删掉，直接说。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "coun-i-feel-you",
+          "pattern": "我(很)?懂你的(意思|感受|处境)",
+          "type": "regex",
+          "label": "我懂你的意思",
+          "severity": "medium",
+          "why": "宣称理解，接着往往答非所问。",
+          "fix": "删掉，用回答证明理解了。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "coun-valid-feelings",
+          "pattern": "你的(感受|情绪)是(真实|合理|正常)的",
+          "type": "regex",
+          "label": "你的感受是合理的",
+          "severity": "medium",
+          "why": "咨询话术，与技术文档无关。",
+          "fix": "删掉。",
+          "source": "shuorenhua"
+        }
+      ]
+    },
+    {
+      "id": "zh-translation",
+      "name": "翻译腔",
+      "summary": "英文句法直译进中文：长定语套娃、「基于……」「通过……来……」「对于……而言」、被动堆砌。中文 AI 文本里最稳定的另一类指纹。",
+      "items": [
+        {
+          "id": "trans-based-on",
+          "pattern": "基于[^，。！？\\n]{1,12}[，,]",
+          "type": "regex",
+          "label": "基于……，",
+          "severity": "medium",
+          "why": "英文 based on 的直译，中文里常可直接说事。",
+          "fix": "删掉「基于……」或改成条件从句。"
+        },
+        {
+          "id": "trans-through-to",
+          "pattern": "通过[^，。！？\\n]{1,16}来[^，。！？\\n]{1,10}",
+          "type": "regex",
+          "label": "通过……来……",
+          "severity": "medium",
+          "why": "by doing 的直译，动词被拆成手段和目的。",
+          "fix": "直接说做了什么。"
+        },
+        {
+          "id": "trans-for-x",
+          "pattern": "对于[^，。！？\\n]{1,10}(?:而言|来说)",
+          "type": "regex",
+          "label": "对于……而言",
+          "severity": "medium",
+          "why": "for X 的直译，多数情况可删。",
+          "fix": "改成「对……」或直接省掉。"
+        },
+        {
+          "id": "trans-in-aspect",
+          "pattern": "在[^，。！？\\n]{1,10}方面",
+          "type": "regex",
+          "label": "在……方面",
+          "severity": "medium",
+          "why": "in terms of 的直译，把主语藏起来。",
+          "fix": "直接写主语和动作。"
+        },
+        {
+          "id": "trans-attribute-chain",
+          "pattern": "[^，。！？\\n]{2}的[^，。！？\\n]{2,6}的[^，。！？\\n]{2,6}的",
+          "type": "regex",
+          "label": "多层定语套娃",
+          "severity": "medium",
+          "why": "英文从句塞进定语，读者要回看才知道谁做了什么。",
+          "fix": "拆成短句，先给主干。"
+        },
+        {
+          "id": "trans-passive",
+          "pattern": "被[^，。！？\\n]{1,6}(?:所)?(?:优化|改进|赋予|推动|实现|提升|应用)",
+          "type": "regex",
+          "label": "被优化 / 被赋予",
+          "severity": "medium",
+          "why": "被动句隐藏施动者，中文里多数场合应改主动。",
+          "fix": "写出谁做了什么。"
+        },
+        {
+          "id": "trans-about",
+          "pattern": "关于[^，。！？\\n]{1,10}的(?:讨论|思考|探讨|研究)",
+          "type": "regex",
+          "label": "关于……的讨论",
+          "severity": "medium",
+          "why": "about 名词化，常见于 AI 生成的综述。",
+          "fix": "直接写被讨论的事。"
+        },
+        {
+          "id": "trans-decision",
+          "pattern": "作出[^，。！？\\n]{1,6}的(?:决定|判断|选择)",
+          "type": "regex",
+          "label": "作出……的决定",
+          "severity": "medium",
+          "why": "make a decision 的直译，动词被名词化。",
+          "fix": "直接写「决定」。"
+        },
+        {
+          "id": "trans-conduct",
+          "pattern": "进行[^，。！？\\n]{1,8}(?:的)?(?:分析|优化|调整|处理|管理|评估)",
+          "type": "regex",
+          "label": "进行分析 / 进行优化",
+          "severity": "medium",
+          "why": "弱动词 + 抽象名词，是 AI 中文的骨架。",
+          "fix": "用实义动词：「分析」「改」。"
+        },
+        {
+          "id": "trans-when",
+          "pattern": "当[^，。！？\\n]{1,12}(?:时|的时候)[，,]",
+          "type": "regex",
+          "label": "当……时，",
+          "severity": "low",
+          "why": "when 从句直译，中文更常说「……的时候」。",
+          "fix": "调整语序或省略。"
+        },
+        {
+          "id": "trans-make",
+          "pattern": "使得",
+          "type": "literal",
+          "severity": "low",
+          "why": "make 的直译，中文里常有更短的说法。",
+          "fix": "换成「让」「于是」。"
+        },
+        {
+          "id": "trans-as-part",
+          "pattern": "作为[^，。！？\\n]{1,10}的(?:一部分|一种|一个)",
+          "type": "regex",
+          "label": "作为……的一部分",
+          "severity": "low",
+          "why": "as part of 的直译。",
+          "fix": "直接写它在整体中的位置。"
+        }
+      ]
+    },
+    {
+      "id": "zh-roleplay-boss",
+      "name": "霸总腔 / DeepSeek 腔",
+      "summary": "AI 扮演「沉稳、有分量、看透一切」的角色。特征是固定台词、短句、把话说一半，用姿态代替信息。这一类在 2026 年的中文对话模型里扩散得最快，公开清单还很少。",
+      "items": [
+        {
+          "id": "boss-sleep-guard",
+          "pattern": "睡吧[，,]?\\s*我守着",
+          "type": "regex",
+          "label": "睡吧，我守着",
+          "severity": "high",
+          "why": "标准的守护者台词，正文里出现一次就足以暴露生成来源。",
+          "fix": "删掉。真要道晚安，写「晚安」。"
+        },
+        {
+          "id": "boss-ask-self",
+          "pattern": "(?:是|在)问别人[，,]?\\s*还是问自己",
+          "type": "regex",
+          "label": "你这话是问别人，还是问自己",
+          "severity": "high",
+          "why": "用反问制造压迫感，实际什么也没回答。",
+          "fix": "直接回答问题。"
+        },
+        {
+          "id": "boss-recorded",
+          "pattern": "(?:这话|这句话|这个账|这笔账)[，,]?\\s*我(?:记下|记住|记着|收下|留着)了?",
+          "type": "regex",
+          "label": "这话我记下了",
+          "severity": "high",
+          "why": "记账隐喻，把普通对话演成对峙。",
+          "fix": "删掉，或写「我同意第 3 点」。"
+        },
+        {
+          "id": "boss-i-ack",
+          "pattern": "行[，,][^。！？\\n]{0,8}我认",
+          "type": "regex",
+          "label": "行，这话我认",
+          "severity": "high",
+          "why": "先摆姿态再让步，比直接说「对」多出三层戏。",
+          "fix": "换成「对」「是我弄错了」。"
+        },
+        {
+          "id": "boss-know-myself",
+          "pattern": "这事(?:我)?心里有数|我心里有数",
+          "type": "regex",
+          "label": "这事我心里有数",
+          "severity": "high",
+          "why": "拒绝交代细节的固定说法。",
+          "fix": "写清你打算怎么做。"
+        },
+        {
+          "id": "boss-not-light",
+          "pattern": "这话说(?:得|的)不轻",
+          "type": "regex",
+          "label": "这话说得不轻",
+          "severity": "high",
+          "why": "评价对方的话有多重，属于 AI 自创的社交仪式。",
+          "fix": "删掉，回应内容本身。"
+        },
+        {
+          "id": "boss-you-believe",
+          "pattern": "这话[，,]?\\s*你自己?信吗",
+          "type": "regex",
+          "label": "这话，你自己信吗",
+          "severity": "high",
+          "why": "把质疑变成反问，读者仍然不知道哪里不对。",
+          "fix": "指出具体哪一句不成立。"
+        },
+        {
+          "id": "boss-listen-on",
+          "pattern": "我(?:听着|在听)[，,]?\\s*你(?:往下)?(?:讲|说)",
+          "type": "regex",
+          "label": "我听着，你往下讲",
+          "severity": "high",
+          "why": "假装专注，实际没有任何回应。",
+          "fix": "删掉。"
+        },
+        {
+          "id": "boss-refuse-topic",
+          "pattern": "(?:这个问题|这话|这句)[，,]?\\s*我(?:先)?不接",
+          "type": "regex",
+          "label": "这个问题，我先不接",
+          "severity": "high",
+          "why": "用「不接」代替「不回答」，姿态比内容多。",
+          "fix": "要么回答，要么明说不了解。"
+        },
+        {
+          "id": "boss-too-heavy",
+          "pattern": "这话(?:有点|太)重了",
+          "type": "regex",
+          "label": "这话有点重了",
+          "severity": "high",
+          "why": "又一枚社交仪式的令牌。",
+          "fix": "删掉。"
+        },
+        {
+          "id": "boss-steady",
+          "pattern": "(?:这句话|这话)(?:很|挺|够)?稳",
+          "type": "regex",
+          "label": "这句话稳",
+          "severity": "high",
+          "why": "「稳」是这类腔调的核心评价词，替代了对内容的判断。",
+          "fix": "写它为什么成立，或写「对」。"
+        },
+        {
+          "id": "boss-comparative",
+          "pattern": "比(?:之前|刚才|刚才那句|上一句|以前|前面)[^。！？\\n]{0,6}(?:重|轻|稳|沉|平|强|响)",
+          "type": "regex",
+          "label": "比之前的都重 / 比刚才稳",
+          "severity": "high",
+          "why": "凭空建立一条强度刻度，暗示双方有长期较量。",
+          "fix": "删掉比较，直接评价。"
+        },
+        {
+          "id": "boss-voice-steady",
+          "pattern": "声音没(?:有)?抖",
+          "type": "regex",
+          "label": "声音没抖，但比刚才稳",
+          "severity": "high",
+          "why": "小说描写混进对话，是最典型的角色扮演泄漏。",
+          "fix": "删掉。"
+        },
+        {
+          "id": "boss-you-go",
+          "pattern": "你(?:先)?去[，,]?\\s*我(?:跟着|跟)",
+          "type": "regex",
+          "label": "你去，我跟",
+          "severity": "high",
+          "why": "同样的动作片台词。",
+          "fix": "删掉。"
+        },
+        {
+          "id": "boss-nice-catch",
+          "pattern": "(?:这句话|这话)(?:接|说)(?:得|的)(?:漂亮|稳|好)",
+          "type": "regex",
+          "label": "这句话接得漂亮",
+          "severity": "high",
+          "why": "给对话打分，是 AI 自娱自乐的评委姿态。",
+          "fix": "删掉。"
+        },
+        {
+          "id": "boss-not-catch-yours",
+          "pattern": "没接你(?:那|这)句",
+          "type": "regex",
+          "label": "没接你那句",
+          "severity": "high",
+          "why": "同上，「接话」体系里的黑话。",
+          "fix": "删掉。"
+        },
+        {
+          "id": "boss-loudest",
+          "pattern": "(?:说|喊)得?比谁都(?:响|大声)",
+          "type": "regex",
+          "label": "说得比谁都响",
+          "severity": "high",
+          "why": "用「谁」做模糊对照，制造众声喧哗的假场面。",
+          "fix": "删掉，写谁说了什么。"
+        },
+        {
+          "id": "boss-told-or-thought",
+          "pattern": "是(?:ta|他|她|别人)告诉你的[，,]?\\s*还是你自己?想明白的",
+          "type": "regex",
+          "label": "这话是ta告诉你的，还是你自己想明白的",
+          "severity": "high",
+          "why": "审讯式追问，属于角色扮演而非写作。",
+          "fix": "改成正常提问。"
+        },
+        {
+          "id": "boss-mind-on-face",
+          "pattern": "心思都(?:写|挂)在",
+          "type": "regex",
+          "label": "什么心思都写在脸上",
+          "severity": "medium",
+          "why": "看穿对方的套话，出处是通俗小说。",
+          "fix": "删掉，写具体证据。"
+        },
+        {
+          "id": "boss-he-remembers",
+          "pattern": "(?:他|她|ta)(?:记得|记着)(?:这事|这句)",
+          "type": "regex",
+          "label": "他记得这事",
+          "severity": "medium",
+          "why": "第三人称记账，叙事视角突然跳进小说。",
+          "fix": "删掉，写事实。"
+        },
+        {
+          "id": "boss-wont-block",
+          "pattern": "我不拦(?:你)?",
+          "type": "regex",
+          "label": "我不拦你",
+          "severity": "medium",
+          "why": "扮演放手的上位者，实际没有权力关系。",
+          "fix": "删掉。"
+        },
+        {
+          "id": "boss-wont-push",
+          "pattern": "我不催(?:你)?",
+          "type": "regex",
+          "label": "我不催你",
+          "severity": "medium",
+          "why": "同上。",
+          "fix": "删掉。"
+        },
+        {
+          "id": "boss-back-to-sleep",
+          "pattern": "回去睡",
+          "type": "regex",
+          "label": "回去睡",
+          "severity": "medium",
+          "why": "关心式命令，是这类腔调的高频收尾。",
+          "fix": "删掉。"
+        },
+        {
+          "id": "boss-ack-you",
+          "pattern": "认(?:你|这个|下来|得实)",
+          "type": "regex",
+          "label": "认你 / 认这个 / 认下来",
+          "severity": "medium",
+          "why": "「认」字单用是这套腔调的签名动作。",
+          "fix": "换成「同意」「接受」。"
+        },
+        {
+          "id": "boss-cant-take-back",
+          "pattern": "收不回去",
+          "type": "literal",
+          "severity": "medium",
+          "why": "把话说成泼出去的水，是戏剧化表达。",
+          "fix": "删掉。"
+        },
+        {
+          "id": "boss-you-weigh",
+          "pattern": "掂量",
+          "type": "literal",
+          "severity": "medium",
+          "why": "「你自己掂量」是威胁式收尾的代表。",
+          "fix": "删掉，给出明确建议。"
+        }
+      ]
+    },
+    {
+      "id": "zh-closing",
+      "name": "收尾套话",
+      "summary": "文章结束后再加一段告别。告别里没有一个字是新信息。",
+      "items": [
+        {
+          "id": "close-hope-helpful",
+          "pattern": "希望(?:以上|这些|本文)?(?:内容)?对(?:你|您|大家)(?:有所)?(?:帮助|用)",
+          "type": "regex",
+          "label": "希望以上内容对你有帮助",
+          "severity": "high",
+          "why": "把「有没有用」的判断交给读者，自己不下结论。",
+          "fix": "删掉整句。"
+        },
+        {
+          "id": "close-future-bright",
+          "pattern": "未来可期",
+          "type": "literal",
+          "severity": "high",
+          "why": "祝福语替代判断。",
+          "fix": "删掉。"
+        },
+        {
+          "id": "close-wait-and-see",
+          "pattern": "拭目以待",
+          "type": "literal",
+          "severity": "high",
+          "why": "同上，且暗含「现在还没有结果」。",
+          "fix": "删掉，写下一步计划。"
+        },
+        {
+          "id": "close-above-is",
+          "pattern": "以上就是",
+          "type": "literal",
+          "severity": "high",
+          "why": "宣布结束，等于承认没有结尾能力。",
+          "fix": "删掉。"
+        },
+        {
+          "id": "close-better-future",
+          "pattern": "美好(?:的)?未来|携手(?:共进|前行)",
+          "type": "regex",
+          "label": "美好未来 / 携手共进",
+          "severity": "high",
+          "why": "口号收尾，常见于 AI 写的申报材料和宣传稿。",
+          "fix": "删掉，写已经完成的事。"
+        },
+        {
+          "id": "close-embrace",
+          "pattern": "与其[^。！？\\n]{0,12}不如(?:积极)?拥抱",
+          "type": "regex",
+          "label": "与其……不如积极拥抱……",
+          "severity": "high",
+          "why": "把选择包装成励志结论，回避取舍。",
+          "fix": "删掉，写清选择和代价。",
+          "source": "shuorenhua"
+        },
+        {
+          "id": "close-lets",
+          "pattern": "让我们[^。！？\\n]{0,12}",
+          "type": "regex",
+          "label": "让我们……",
+          "severity": "medium",
+          "why": "把读者拉进一个并不存在的共同体。",
+          "fix": "删掉，或换成第二人称祈使句。"
+        },
+        {
+          "id": "close-all-content",
+          "pattern": "的全部内容",
+          "type": "literal",
+          "severity": "medium",
+          "why": "通常是「以上就是……的全部内容」的后半截。",
+          "fix": "删掉。"
+        },
+        {
+          "id": "close-thanks-read",
+          "pattern": "感谢(?:您的)?阅读",
+          "type": "regex",
+          "label": "感谢阅读",
+          "severity": "medium",
+          "why": "读者还没走，先道别。",
+          "fix": "删掉。"
+        },
+        {
+          "id": "close-together-expect",
+          "pattern": "一起期待",
+          "type": "literal",
+          "severity": "medium",
+          "why": "拉读者共同等待一个没有承诺的结果。",
+          "fix": "删掉。"
+        }
+      ]
+    },
+    {
+      "id": "zh-punct",
+      "name": "标点与排版",
+      "summary": "标点也能暴露生成来源：破折号、分号堆叠、引号强调、emoji 小标题，都是模型为了「看起来有条理」而加的装饰。",
+      "items": [
+        {
+          "id": "punct-em-dash",
+          "pattern": "—{2,}|——",
+          "type": "regex",
+          "label": "破折号 ——",
+          "severity": "high",
+          "why": "中文 AI 文本最稳定的指纹之一，用来追加解释，但解释通常可以独立成句。",
+          "fix": "拆成两句，或用逗号、括号。"
+        },
+        {
+          "id": "punct-semicolon-stack",
+          "pattern": "[^。！？\\n]{1,40}[；;][^。！？\\n]{1,40}[；;]",
+          "type": "regex",
+          "label": "一段两个以上分号",
+          "severity": "medium",
+          "why": "分号把长句切成并列小段，是模型维持「结构感」的手段。",
+          "fix": "拆成短句，或改成真正的列表。"
+        },
+        {
+          "id": "punct-exclaim-repeat",
+          "pattern": "[！!]{2,}",
+          "type": "regex",
+          "label": "感叹号连用",
+          "severity": "medium",
+          "why": "情绪加码，常出现在 AI 写的宣传语里。",
+          "fix": "留一个，或全删。"
+        },
+        {
+          "id": "punct-question-repeat",
+          "pattern": "[？?]{2,}",
+          "type": "regex",
+          "label": "问号连用",
+          "severity": "medium",
+          "why": "同上。",
+          "fix": "留一个。"
+        },
+        {
+          "id": "punct-quote-emphasis",
+          "pattern": "「[^」\\n]{1,6}」",
+          "type": "regex",
+          "label": "引号强调普通名词",
+          "severity": "low",
+          "why": "给普通词加引号表示「这是个术语」，实际并没有定义。",
+          "fix": "去掉引号；真要定义就写定义。"
+        },
+        {
+          "id": "punct-emoji",
+          "pattern": "[\\U0001F300-\\U0001FAFF\\u2705\\u274C\\u2B50]",
+          "type": "regex",
+          "label": "emoji",
+          "severity": "low",
+          "why": "技术文档、申报材料里一般不该出现；出现通常意味着文案是套模板生成的。",
+          "fix": "删掉，用文字。"
+        },
+        {
+          "id": "punct-arrow",
+          "pattern": "[→⇒]",
+          "type": "regex",
+          "label": "箭头符号 →",
+          "severity": "low",
+          "why": "用箭头代替「导致」「变成」，常见于 AI 生成的流程图式段落。",
+          "fix": "写清因果，或改成真正的流程图。"
+        }
+      ]
+    }
+  ]
+}

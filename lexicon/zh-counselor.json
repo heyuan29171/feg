@@ -1,0 +1,117 @@
+{
+  "id": "zh-counselor",
+  "name": "咨询腔",
+  "summary": "AI 把普通回应写成心理咨询：「我在这里」「稳稳接住你」「你不是敏感，只是想太多」。动作词脱离自然对象，替对方下心理结论。和霸总腔同源，一个演强大，一个演温柔。",
+  "items": [
+    {
+      "id": "coun-here",
+      "pattern": "我(就)?在这里",
+      "type": "regex",
+      "label": "我就在这里",
+      "severity": "high",
+      "why": "承诺陪伴，与要回答的问题无关。",
+      "fix": "删掉，直接回应内容。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "coun-catch",
+      "pattern": "稳稳(?:地)?接住",
+      "type": "regex",
+      "label": "稳稳接住",
+      "severity": "high",
+      "why": "「接住」的宾语通常是情绪，动作是假的。",
+      "fix": "写具体回应。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "coun-catch-abstract",
+      "pattern": "接住(?:你|你们|大家|所有人|情绪|脆弱|委屈|需求|这份)",
+      "type": "regex",
+      "label": "接住你 / 接住情绪",
+      "severity": "high",
+      "why": "技术语境外的「接住」几乎都是这种空洞共情。",
+      "fix": "换成「回应」「处理」。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "coun-too-long",
+      "pattern": "你只是太久没",
+      "type": "regex",
+      "label": "你只是太久没被……",
+      "severity": "high",
+      "why": "替对方诊断心理状态，且没有任何依据。",
+      "fix": "删掉，不要替读者下结论。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "coun-no-explain",
+      "pattern": "不用(向|跟)我解释",
+      "type": "regex",
+      "label": "不用向我解释",
+      "severity": "medium",
+      "why": "表演包容，通常出现在并不需要安抚的场合。",
+      "fix": "删掉。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "coun-not-sensitive",
+      "pattern": "你不是(敏感|想太多|矫情|玻璃心)",
+      "type": "regex",
+      "label": "你不是敏感，只是想太多",
+      "severity": "high",
+      "why": "用否定句安慰，实际在给对方定性。",
+      "fix": "删掉判断，只写事实。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "coun-too-sober",
+      "pattern": "你太(清醒|懂|对了)",
+      "type": "regex",
+      "label": "你太清醒了",
+      "severity": "high",
+      "why": "夸奖层替代内容。",
+      "fix": "删掉，回应观点本身。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "coun-i-understand",
+      "pattern": "这次我(真的)?懂了|我真的懂了",
+      "type": "regex",
+      "label": "这次我懂了",
+      "severity": "high",
+      "why": "表演理解，是对话模型的仪式。",
+      "fix": "删掉。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "coun-no-hide",
+      "pattern": "不躲|不藏|不绕|不逃",
+      "type": "regex",
+      "label": "不躲不藏",
+      "severity": "medium",
+      "why": "用否定堆叠表决心。",
+      "fix": "删掉，直接说。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "coun-i-feel-you",
+      "pattern": "我(很)?懂你的(意思|感受|处境)",
+      "type": "regex",
+      "label": "我懂你的意思",
+      "severity": "medium",
+      "why": "宣称理解，接着往往答非所问。",
+      "fix": "删掉，用回答证明理解了。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "coun-valid-feelings",
+      "pattern": "你的(感受|情绪)是(真实|合理|正常)的",
+      "type": "regex",
+      "label": "你的感受是合理的",
+      "severity": "medium",
+      "why": "咨询话术，与技术文档无关。",
+      "fix": "删掉。",
+      "source": "shuorenhua"
+    }
+  ]
+}

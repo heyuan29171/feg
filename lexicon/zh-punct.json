@@ -1,0 +1,70 @@
+{
+  "id": "zh-punct",
+  "name": "标点与排版",
+  "summary": "标点也能暴露生成来源：破折号、分号堆叠、引号强调、emoji 小标题，都是模型为了「看起来有条理」而加的装饰。",
+  "items": [
+    {
+      "id": "punct-em-dash",
+      "pattern": "—{2,}|——",
+      "type": "regex",
+      "label": "破折号 ——",
+      "severity": "high",
+      "why": "中文 AI 文本最稳定的指纹之一，用来追加解释，但解释通常可以独立成句。",
+      "fix": "拆成两句，或用逗号、括号。"
+    },
+    {
+      "id": "punct-semicolon-stack",
+      "pattern": "[^。！？\\n]{1,40}[；;][^。！？\\n]{1,40}[；;]",
+      "type": "regex",
+      "label": "一段两个以上分号",
+      "severity": "medium",
+      "why": "分号把长句切成并列小段，是模型维持「结构感」的手段。",
+      "fix": "拆成短句，或改成真正的列表。"
+    },
+    {
+      "id": "punct-quote-emphasis",
+      "pattern": "「[^」\\n]{1,6}」",
+      "type": "regex",
+      "label": "引号强调普通名词",
+      "severity": "low",
+      "why": "给普通词加引号表示「这是个术语」，实际并没有定义。",
+      "fix": "去掉引号；真要定义就写定义。"
+    },
+    {
+      "id": "punct-exclaim-repeat",
+      "pattern": "[！!]{2,}",
+      "type": "regex",
+      "label": "感叹号连用",
+      "severity": "medium",
+      "why": "情绪加码，常出现在 AI 写的宣传语里。",
+      "fix": "留一个，或全删。"
+    },
+    {
+      "id": "punct-question-repeat",
+      "pattern": "[？?]{2,}",
+      "type": "regex",
+      "label": "问号连用",
+      "severity": "medium",
+      "why": "同上。",
+      "fix": "留一个。"
+    },
+    {
+      "id": "punct-emoji",
+      "pattern": "[\\U0001F300-\\U0001FAFF\\u2705\\u274C\\u2B50]",
+      "type": "regex",
+      "label": "emoji",
+      "severity": "low",
+      "why": "技术文档、申报材料里一般不该出现；出现通常意味着文案是套模板生成的。",
+      "fix": "删掉，用文字。"
+    },
+    {
+      "id": "punct-arrow",
+      "pattern": "[→⇒]",
+      "type": "regex",
+      "label": "箭头符号 →",
+      "severity": "low",
+      "why": "用箭头代替「导致」「变成」，常见于 AI 生成的流程图式段落。",
+      "fix": "写清因果，或改成真正的流程图。"
+    }
+  ]
+}

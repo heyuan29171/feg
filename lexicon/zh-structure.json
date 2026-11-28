@@ -1,0 +1,106 @@
+{
+  "id": "zh-structure",
+  "name": "结构八股",
+  "summary": "用同一副骨架套所有内容：先摆三点、每段一小结、末尾再总结。骨架越整齐，内容越像填空。",
+  "items": [
+    {
+      "id": "struct-first",
+      "pattern": "(?:^|[。；！？\\n])\\s*首先",
+      "type": "regex",
+      "label": "首先（句首）",
+      "severity": "medium",
+      "why": "序数词开篇等于宣布「下面是可枚举的」，而多数事情不可枚举。",
+      "fix": "删掉序数，让内容自己排序。"
+    },
+    {
+      "id": "struct-second",
+      "pattern": "(?:^|[。；！？\\n])\\s*其次",
+      "type": "regex",
+      "label": "其次（句首）",
+      "severity": "medium",
+      "why": "同上，配合「首先」形成固定三段。",
+      "fix": "删掉。"
+    },
+    {
+      "id": "struct-last",
+      "pattern": "(?:^|[。；！？\\n])\\s*最后[，,]",
+      "type": "regex",
+      "label": "最后，（句首）",
+      "severity": "low",
+      "why": "三段式的收口，常接一句无关紧要的补充。",
+      "fix": "删掉，或换成真正最后发生的事。"
+    },
+    {
+      "id": "struct-ordinal-cn",
+      "pattern": "第[一二三四五六七八九十][，、]",
+      "type": "regex",
+      "label": "第一，第二，",
+      "severity": "high",
+      "why": "中文书面里最生硬的排序方式，常见于 AI 生成的说明书。",
+      "fix": "分节或用小标题，不要在句子里数数。"
+    },
+    {
+      "id": "struct-qiyi",
+      "pattern": "其[一二三][，、是]",
+      "type": "regex",
+      "label": "其一、其二",
+      "severity": "high",
+      "why": "文言残留，和现代说明文混在一起会显得假。",
+      "fix": "删掉，或改成正常并列句。"
+    },
+    {
+      "id": "struct-step-header",
+      "pattern": "操作步骤[：:]",
+      "type": "regex",
+      "label": "操作步骤：",
+      "severity": "medium",
+      "why": "每节都用同一句开场，节与节之间就没有信息差。",
+      "fix": "直接用动词开头写第一步。"
+    },
+    {
+      "id": "struct-colon-heading",
+      "pattern": "^(?:步骤|方法|要点|注意|说明|小结|总结)[一二三四五六七八九十\\d]*[：:]",
+      "type": "regex",
+      "label": "冒号小标题（要点：）",
+      "severity": "medium",
+      "why": "每段一个冒号标题，是把文章降级成 PPT。",
+      "fix": "写完整句子，或真的做成标题层级。"
+    },
+    {
+      "id": "struct-count-colon",
+      "pattern": "(?:两|三|四|五|六|几)(?:件|样|块|个|页|条|点|步)[^。！？\\n]{0,6}[：:]",
+      "type": "regex",
+      "label": "数量加冒号（三件事：）",
+      "severity": "medium",
+      "why": "先报数量再列举，是为了让顺序看起来有设计。",
+      "fix": "直接列举，数量读者会自己数。"
+    },
+    {
+      "id": "struct-summarize-end",
+      "pattern": "(?:最后|总之|整体来看|回过头看)[^。！？\\n]{0,6}(?:总结|回顾|归纳|梳理)",
+      "type": "regex",
+      "label": "末尾再总结一遍",
+      "severity": "high",
+      "why": "总—分—总的第三段，删掉不影响任何信息。",
+      "fix": "删掉整段。"
+    },
+    {
+      "id": "struct-section-summary",
+      "pattern": "(?:小结|本节总结|本章总结)[：:]",
+      "type": "regex",
+      "label": "每节小结",
+      "severity": "medium",
+      "why": "小节本来就不长，再加小结是重复。",
+      "fix": "删掉小结，把要点并回正文。"
+    },
+    {
+      "id": "struct-three-parallel",
+      "pattern": "[^，。！？\\n]{2,8}，[^，。！？\\n]{2,8}，[^，。！？\\n]{2,8}[。！]",
+      "type": "regex",
+      "label": "三段式排比（短句三连）",
+      "severity": "low",
+      "why": "三个同结构短句连用是 AI 最明显的节奏指纹，但正常写作也会出现，需人工判断。",
+      "fix": "留两句，或把其中一句展开成具体的事。"
+    }
+  ]
+}

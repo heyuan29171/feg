@@ -1,0 +1,114 @@
+{
+  "id": "zh-translation",
+  "name": "翻译腔",
+  "summary": "英文句法直译进中文：长定语套娃、「基于……」「通过……来……」「对于……而言」、被动堆砌。中文 AI 文本里最稳定的另一类指纹。",
+  "items": [
+    {
+      "id": "trans-based-on",
+      "pattern": "基于[^，。！？\\n]{1,12}[，,]",
+      "type": "regex",
+      "label": "基于……，",
+      "severity": "medium",
+      "why": "英文 based on 的直译，中文里常可直接说事。",
+      "fix": "删掉「基于……」或改成条件从句。"
+    },
+    {
+      "id": "trans-through-to",
+      "pattern": "通过[^，。！？\\n]{1,16}来[^，。！？\\n]{1,10}",
+      "type": "regex",
+      "label": "通过……来……",
+      "severity": "medium",
+      "why": "by doing 的直译，动词被拆成手段和目的。",
+      "fix": "直接说做了什么。"
+    },
+    {
+      "id": "trans-for-x",
+      "pattern": "对于[^，。！？\\n]{1,10}(?:而言|来说)",
+      "type": "regex",
+      "label": "对于……而言",
+      "severity": "medium",
+      "why": "for X 的直译，多数情况可删。",
+      "fix": "改成「对……」或直接省掉。"
+    },
+    {
+      "id": "trans-in-aspect",
+      "pattern": "在[^，。！？\\n]{1,10}方面",
+      "type": "regex",
+      "label": "在……方面",
+      "severity": "medium",
+      "why": "in terms of 的直译，把主语藏起来。",
+      "fix": "直接写主语和动作。"
+    },
+    {
+      "id": "trans-attribute-chain",
+      "pattern": "[^，。！？\\n]{2}的[^，。！？\\n]{2,6}的[^，。！？\\n]{2,6}的",
+      "type": "regex",
+      "label": "多层定语套娃",
+      "severity": "medium",
+      "why": "英文从句塞进定语，读者要回看才知道谁做了什么。",
+      "fix": "拆成短句，先给主干。"
+    },
+    {
+      "id": "trans-passive",
+      "pattern": "被[^，。！？\\n]{1,6}(?:所)?(?:优化|改进|赋予|推动|实现|提升|应用)",
+      "type": "regex",
+      "label": "被优化 / 被赋予",
+      "severity": "medium",
+      "why": "被动句隐藏施动者，中文里多数场合应改主动。",
+      "fix": "写出谁做了什么。"
+    },
+    {
+      "id": "trans-when",
+      "pattern": "当[^，。！？\\n]{1,12}(?:时|的时候)[，,]",
+      "type": "regex",
+      "label": "当……时，",
+      "severity": "low",
+      "why": "when 从句直译，中文更常说「……的时候」。",
+      "fix": "调整语序或省略。"
+    },
+    {
+      "id": "trans-about",
+      "pattern": "关于[^，。！？\\n]{1,10}的(?:讨论|思考|探讨|研究)",
+      "type": "regex",
+      "label": "关于……的讨论",
+      "severity": "medium",
+      "why": "about 名词化，常见于 AI 生成的综述。",
+      "fix": "直接写被讨论的事。"
+    },
+    {
+      "id": "trans-make",
+      "pattern": "使得",
+      "type": "literal",
+      "severity": "low",
+      "why": "make 的直译，中文里常有更短的说法。",
+      "fix": "换成「让」「于是」。"
+    },
+    {
+      "id": "trans-decision",
+      "pattern": "作出[^，。！？\\n]{1,6}的(?:决定|判断|选择)",
+      "type": "regex",
+      "label": "作出……的决定",
+      "severity": "medium",
+      "why": "make a decision 的直译，动词被名词化。",
+      "fix": "直接写「决定」。"
+    },
+    {
+      "id": "trans-conduct",
+      "pattern": "进行[^，。！？\\n]{1,8}(?:的)?(?:分析|优化|调整|处理|管理|评估)",
+      "type": "regex",
+      "label": "进行分析 / 进行优化",
+      "severity": "medium",
+      "why": "弱动词 + 抽象名词，是 AI 中文的骨架。",
+      "fix": "用实义动词：「分析」「改」。"
+    },
+    {
+      "id": "trans-as-part",
+      "pattern": "作为[^，。！？\\n]{1,10}的(?:一部分|一种|一个)",
+      "type": "regex",
+      "label": "作为……的一部分",
+      "severity": "low",
+      "why": "as part of 的直译。",
+      "fix": "直接写它在整体中的位置。"
+    }
+  ]
+}

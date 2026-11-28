@@ -1,0 +1,87 @@
+{
+  "id": "zh-negation",
+  "name": "否定堆叠",
+  "summary": "用一连串「没有 / 不用 / 不需要」来证明清白。读者记住的是否定项，不是产品做了什么。",
+  "items": [
+    {
+      "id": "neg-no-nor",
+      "pattern": "没有[^。！？\\n]{0,14}(?:也没有|，没有)",
+      "type": "regex",
+      "label": "没有……也没有……",
+      "severity": "high",
+      "why": "两个否定并排，读者需要自己做一次换算才知道你在说什么。",
+      "fix": "改成正面陈述，或整句删掉。"
+    },
+    {
+      "id": "neg-not-nor",
+      "pattern": "不[^。！？\\n]{0,8}也不",
+      "type": "regex",
+      "label": "不……也不……",
+      "severity": "high",
+      "why": "同上。",
+      "fix": "改成正面陈述。"
+    },
+    {
+      "id": "neg-not-in-but-on",
+      "pattern": "不在[^。！？\\n]{1,16}而在",
+      "type": "regex",
+      "label": "不在……而在……",
+      "severity": "high",
+      "why": "「不是……而是……」的空间版，同一套假对手。",
+      "fix": "只写「而在」后面那句。"
+    },
+    {
+      "id": "neg-neither-nor",
+      "pattern": "既不[^。！？\\n]{1,16}也不",
+      "type": "regex",
+      "label": "既不……也不……",
+      "severity": "high",
+      "why": "双重否定表意，是 AI 中文的典型绕路。",
+      "fix": "写正面状态。"
+    },
+    {
+      "id": "neg-no-comma-no",
+      "pattern": "没有[^。！？\\n]{1,10}，没有",
+      "type": "regex",
+      "label": "没有……，没有……",
+      "severity": "high",
+      "why": "排比式否定，节奏越整齐越像模板。",
+      "fix": "合并成一句正面陈述。"
+    },
+    {
+      "id": "neg-no-need",
+      "pattern": "无需|毋须",
+      "type": "regex",
+      "label": "无需",
+      "severity": "medium",
+      "why": "说明书里高频出现，但用户真正关心的是「要做什么」。",
+      "fix": "改成「直接 X 即可」。"
+    },
+    {
+      "id": "neg-dont-need",
+      "pattern": "不用|不必",
+      "type": "regex",
+      "label": "不用 / 不必",
+      "severity": "medium",
+      "why": "同上。",
+      "fix": "改成正面操作。"
+    },
+    {
+      "id": "neg-exempt",
+      "pattern": "免去|免除",
+      "type": "regex",
+      "label": "免去",
+      "severity": "medium",
+      "why": "同一族，多见于功能介绍。",
+      "fix": "写它替代了什么。"
+    },
+    {
+      "id": "neg-no-install",
+      "pattern": "免安装",
+      "type": "literal",
+      "severity": "low",
+      "why": "单次使用没问题，连续出现说明在罗列「不需要什么」。",
+      "fix": "保留一次即可，其余删。"
+    }
+  ]
+}

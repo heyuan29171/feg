@@ -1,0 +1,82 @@
+{
+  "id": "zh-purpose",
+  "name": "目的论",
+  "summary": "给每个动作补一句「这是为了……」，于是所有东西都显得有设计。设计是否存在，无人核对。",
+  "items": [
+    {
+      "id": "purp-is-for",
+      "pattern": "是为了",
+      "type": "literal",
+      "severity": "high",
+      "why": "万能解释器，后面接什么都成立，因此什么也没解释。",
+      "fix": "写清这个动作解决了哪个具体问题。"
+    },
+    {
+      "id": "purp-purpose-is",
+      "pattern": "目的是",
+      "type": "literal",
+      "severity": "high",
+      "why": "同上，更书面。",
+      "fix": "换成「要解决的是……」并给出可观察的现象。"
+    },
+    {
+      "id": "purp-intend",
+      "pattern": "意在",
+      "type": "literal",
+      "severity": "high",
+      "why": "猜作者意图，读者无法验证。",
+      "fix": "写实际发生了什么。"
+    },
+    {
+      "id": "purp-aims",
+      "pattern": "旨在",
+      "type": "literal",
+      "severity": "high",
+      "why": "公文词，用在产品文档里尤其空。",
+      "fix": "删掉，直接写功能。"
+    },
+    {
+      "id": "purp-so-designed",
+      "pattern": "之所以[^。！？\\n]{1,16}设计",
+      "type": "regex",
+      "label": "之所以这样设计",
+      "severity": "high",
+      "why": "先夸自己考虑周全，再补理由；理由通常是事后编的。",
+      "fix": "删掉这句，只留遇到的具体问题。"
+    },
+    {
+      "id": "purp-for-sake-of",
+      "pattern": "为的是",
+      "type": "literal",
+      "severity": "medium",
+      "why": "和「是为了」同类，略口语。",
+      "fix": "删掉，写结果。"
+    },
+    {
+      "id": "purp-just-to",
+      "pattern": "就是为了",
+      "type": "literal",
+      "severity": "medium",
+      "why": "强调唯一目的，通常并不唯一。",
+      "fix": "删掉「就是」，写清做法。"
+    },
+    {
+      "id": "purp-this-way",
+      "pattern": "这样一来[，,]",
+      "type": "regex",
+      "label": "这样一来，",
+      "severity": "medium",
+      "why": "用来衔接一个顺理成章的推论，而推论经常不成立。",
+      "fix": "换成实际结果：「结果 X 从 3 秒降到 0.4 秒。」"
+    },
+    {
+      "id": "purp-pros-cons",
+      "pattern": "(?:好处是|优点是)[^。！？\\n]{0,30}(?:坏处是|缺点是)",
+      "type": "regex",
+      "label": "好处是……坏处是……",
+      "severity": "medium",
+      "why": "每段都做利弊分析，是把判断权推给读者。",
+      "fix": "给出你的选择，以及选择的代价。"
+    }
+  ]
+}

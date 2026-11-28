@@ -1,0 +1,96 @@
+{
+  "id": "zh-unsourced",
+  "name": "无源引用",
+  "summary": "用一个不存在的主语替自己背书：研究表明、数据显示、业内人士认为。主语越权威，越查不到。",
+  "items": [
+    {
+      "id": "uns-research",
+      "pattern": "(?:研究|调查)(?:表明|显示|发现)",
+      "type": "regex",
+      "label": "研究表明",
+      "severity": "high",
+      "why": "没有研究名、年份、样本量，等于自造证据。",
+      "fix": "给出处；给不出就删掉整句判断。"
+    },
+    {
+      "id": "uns-data",
+      "pattern": "数据(?:表明|显示|证明)",
+      "type": "regex",
+      "label": "数据显示",
+      "severity": "high",
+      "why": "数据是谁统计的、覆盖什么范围，一概没有。",
+      "fix": "写数据来源、时间范围和口径。"
+    },
+    {
+      "id": "uns-experts",
+      "pattern": "(?:有)?专家(?:指出|表示|认为|建议)",
+      "type": "regex",
+      "label": "专家指出",
+      "severity": "high",
+      "why": "「专家」是复数掩护，永远指不出具体的人。",
+      "fix": "写姓名和职位；写不出就删。"
+    },
+    {
+      "id": "uns-industry",
+      "pattern": "业内人士(?:指出|表示|认为)",
+      "type": "regex",
+      "label": "业内人士认为",
+      "severity": "high",
+      "why": "同上，且「业内」范围不明。",
+      "fix": "写具体公司或人。"
+    },
+    {
+      "id": "uns-report",
+      "pattern": "据(?:报道|了解|统计)",
+      "type": "regex",
+      "label": "据报道",
+      "severity": "high",
+      "why": "省掉媒体名和时间，报道就无法核验。",
+      "fix": "写媒体名与日期。"
+    },
+    {
+      "id": "uns-commonly-known",
+      "pattern": "众所周知",
+      "type": "literal",
+      "severity": "high",
+      "why": "用「众」代替出处，把举证责任推给读者。",
+      "fix": "给出处；给不出就删。"
+    },
+    {
+      "id": "uns-generally-believed",
+      "pattern": "普遍认为|一般认为",
+      "type": "regex",
+      "label": "普遍认为",
+      "severity": "medium",
+      "why": "「普遍」无法量化。",
+      "fix": "写谁认为，或删。"
+    },
+    {
+      "id": "uns-many-cases",
+      "pattern": "大量(?:案例|研究|实践)(?:表明|显示|证明)",
+      "type": "regex",
+      "label": "大量案例表明",
+      "severity": "medium",
+      "why": "「大量」是数量修辞，不是数量。",
+      "fix": "给条数或删。"
+    },
+    {
+      "id": "uns-authorities",
+      "pattern": "权威(?:机构|人士|部门)",
+      "type": "regex",
+      "label": "权威机构",
+      "severity": "medium",
+      "why": "「权威」是自我授予的形容词。",
+      "fix": "写机构全名。"
+    },
+    {
+      "id": "uns-scholars",
+      "pattern": "学者(?:认为|指出|提出)",
+      "type": "regex",
+      "label": "学者认为",
+      "severity": "medium",
+      "why": "同学术写作里的「有人说过」。",
+      "fix": "给出文献。"
+    }
+  ]
+}

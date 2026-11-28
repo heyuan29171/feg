@@ -1,0 +1,186 @@
+{
+  "id": "zh-meta",
+  "name": "元评论与自我宣告",
+  "summary": "AI 不写内容，先写「关于内容的话」：夸问题、宣布要总结、预告分几点、最后问还需要什么。这类句子在对话里成立，落到文档里就是没删干净的草稿。",
+  "items": [
+    {
+      "id": "meta-good-question",
+      "pattern": "好问题",
+      "type": "literal",
+      "severity": "high",
+      "why": "对提问者打分，是对话模型的默认礼节。",
+      "fix": "删掉，直接回答。",
+      "source": "shuorenhua/speak-human-tw"
+    },
+    {
+      "id": "meta-youre-right",
+      "pattern": "你说(得|的)很?对",
+      "type": "regex",
+      "label": "你说得对",
+      "severity": "high",
+      "why": "先认同再输出，是模型的安全起手式。",
+      "fix": "删掉。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "meta-good-point",
+      "pattern": "这是一个(很|非常)?(好|不错)的(观点|问题|想法)",
+      "type": "regex",
+      "label": "这是一个很好的观点",
+      "severity": "high",
+      "why": "评价对方的输入，属于对话残留。",
+      "fix": "删掉。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "meta-let-me-explain",
+      "pattern": "让我(来)?(为你|给你|帮你)?(解释|说明|介绍|梳理)",
+      "type": "regex",
+      "label": "让我来为你解释",
+      "severity": "high",
+      "why": "宣布即将开始，而正文就在下一句。",
+      "fix": "删掉宣告，直接写内容。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "meta-hope-helpful",
+      "pattern": "希望(这|以上|这些)?(对你|对您)?(有所)?(帮助|用)",
+      "type": "regex",
+      "label": "希望这对你有帮助",
+      "severity": "high",
+      "why": "对话结束语，文档里没有「这次对话」。",
+      "fix": "删掉。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "meta-other-questions",
+      "pattern": "如果(你|您)(还)?有(其他|别的|任何)(问题|疑问)",
+      "type": "regex",
+      "label": "如果你有其他问题",
+      "severity": "medium",
+      "why": "同上，客服式收尾。",
+      "fix": "删掉。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "meta-one-line-summary",
+      "pattern": "一句话(总结|说清楚|说完)",
+      "type": "regex",
+      "label": "一句话总结",
+      "severity": "high",
+      "why": "宣布要压缩，往往又展开一大段。",
+      "fix": "删掉，直接给那一句。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "meta-conclusion-first",
+      "pattern": "结论(先说清楚|先行|放在前面)",
+      "type": "regex",
+      "label": "结论先说清楚",
+      "severity": "high",
+      "why": "预告结构，替代了结构本身。",
+      "fix": "删掉，把结论写在第一句。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "meta-three-aspects",
+      "pattern": "(?:下面|接下来|本文)(?:将)?从[^。！？\\n]{0,6}(?:三|几|两)个方面",
+      "type": "regex",
+      "label": "下面将从三个方面",
+      "severity": "high",
+      "why": "先报菜单再上菜，且菜单常常是硬凑的。",
+      "fix": "删掉，直接进入第一点。",
+      "source": "qu-ai-wei"
+    },
+    {
+      "id": "meta-based-on-need",
+      "pattern": "基于(你的|您的)(需求|要求|描述)",
+      "type": "regex",
+      "label": "基于你的需求",
+      "severity": "medium",
+      "why": "复述任务，正文尚未开始。",
+      "fix": "删掉。",
+      "source": "qu-ai-wei"
+    },
+    {
+      "id": "meta-next-i-will",
+      "pattern": "接下来(我)?(将|会|要)(为你|给你)?",
+      "type": "regex",
+      "label": "接下来我将为你",
+      "severity": "high",
+      "why": "预告动作，动作本身就在下一句。",
+      "fix": "删掉。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "meta-lets-look",
+      "pattern": "让我们(一起)?(来)?(看看|走进|聊聊|拆解)",
+      "type": "regex",
+      "label": "让我们一起来看看",
+      "severity": "high",
+      "why": "把读者拉进一个并不存在的共同动作。",
+      "fix": "删掉。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "meta-i-must-say",
+      "pattern": "我必须(很)?认真地说(一句)?|我要讲一个更深",
+      "type": "regex",
+      "label": "我必须很认真地说一句",
+      "severity": "high",
+      "why": "先给话加重量，再说话。",
+      "fix": "删掉，直接说。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "meta-core-question",
+      "pattern": "你(问|说)到了(问题的)?核心",
+      "type": "regex",
+      "label": "你问到了问题的核心",
+      "severity": "high",
+      "why": "给提问者发身份认证，属于对话礼节。",
+      "fix": "删掉，直接回答。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "meta-sharp-observation",
+      "pattern": "你的(观察力|洞察力|思路)(太|很|真)(敏锐|准|绝)了?",
+      "type": "regex",
+      "label": "你的观察力太敏锐了",
+      "severity": "high",
+      "why": "夸人代替论证。",
+      "fix": "删掉。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "meta-now-i-get",
+      "pattern": "这次我(真的)?懂了",
+      "type": "regex",
+      "label": "这次我懂了，我真的懂了",
+      "severity": "high",
+      "why": "表演「终于理解」，与内容无关。",
+      "fix": "删掉。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "meta-as-ai",
+      "pattern": "作为(一个|一名)?(AI|人工智能|语言模型|大模型)",
+      "type": "regex",
+      "label": "作为一个 AI",
+      "severity": "high",
+      "why": "模型自我指认，说明这段文字没有经过人工改写。",
+      "fix": "删掉。",
+      "source": "speak-human-tw"
+    },
+    {
+      "id": "meta-knowledge-cutoff",
+      "pattern": "(知识|数据)(截止|更新)到",
+      "type": "regex",
+      "label": "我的知识截止到",
+      "severity": "medium",
+      "why": "知识截止声明，属于对话免责条款。",
+      "fix": "删掉，补上真实出处。",
+      "source": "speak-human-tw"
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "id": "zh-pseudo-human",
+  "name": "伪人味",
+  "summary": "AI 学到的「像真人」等于「有过血泪、爱说大白话」。于是每篇都有一个虚构的苦主，以及一句「说白了」。",
+  "items": [
+    {
+      "id": "pseudo-truth-is",
+      "pattern": "真(?:正)?(?:做|干|写)起来(?:才|就)发现",
+      "type": "regex",
+      "label": "真做起来才发现",
+      "severity": "high",
+      "why": "假装有过实践，但后面接的通常是常识。",
+      "fix": "删掉这句，直接写发现的那件具体的事。"
+    },
+    {
+      "id": "pseudo-only-know-after",
+      "pattern": "(?:做|试|写|用)了才知道",
+      "type": "regex",
+      "label": "做了才知道",
+      "severity": "high",
+      "why": "同上，用「才知道」占一个先知的位子。",
+      "fix": "写结论，不写获得结论的过程。"
+    },
+    {
+      "id": "pseudo-looks-easy",
+      "pattern": "(?:说起来|看着|听着)简单",
+      "type": "regex",
+      "label": "说起来简单",
+      "severity": "high",
+      "why": "先承认简单再暗示难，是廉价的反转。",
+      "fix": "删掉，写难在哪。"
+    },
+    {
+      "id": "pseudo-then-there-was",
+      "pattern": "(?:于是|就)有了(?:这个|现在这)",
+      "type": "regex",
+      "label": "于是有了这个项目",
+      "severity": "medium",
+      "why": "把一串因果压缩成一句顺口溜，过程全丢了。",
+      "fix": "写清是什么需求促使你这么做的。"
+    },
+    {
+      "id": "pseudo-plainly",
+      "pattern": "(?:说白了|说穿了)",
+      "type": "regex",
+      "label": "说白了 / 说穿了",
+      "severity": "high",
+      "why": "宣称要揭开真相，后面那句话并不比前面更本质。",
+      "fix": "删掉三字，直接说。"
+    },
+    {
+      "id": "pseudo-honestly",
+      "pattern": "(?:说实话|老实说|讲真)",
+      "type": "regex",
+      "label": "说实话 / 讲真",
+      "severity": "medium",
+      "why": "后面接的往往是最没风险的一句。",
+      "fix": "删掉，或换成真的可能得罪人的那句。"
+    },
+    {
+      "id": "pseudo-dirty-work",
+      "pattern": "(?:脏活|累活|血泪)",
+      "type": "regex",
+      "label": "脏活累活 / 血泪",
+      "severity": "medium",
+      "why": "用受苦换可信度，代价为零。",
+      "fix": "写具体花了多久、卡在哪一行。"
+    },
+    {
+      "id": "pseudo-pitfalls",
+      "pattern": "(?:踩过|踩了)(?:的)?坑|踩坑",
+      "type": "regex",
+      "label": "踩过的坑",
+      "severity": "medium",
+      "why": "「坑」是一个不指认任何东西的词。",
+      "fix": "把那个坑写出来：报错原文、错误假设。"
+    },
+    {
+      "id": "pseudo-hassle",
+      "pattern": "折腾",
+      "type": "literal",
+      "severity": "medium",
+      "why": "概括一切过程的万能词。",
+      "fix": "写折腾了几天、换了几个方案。"
+    },
+    {
+      "id": "pseudo-you-will-find",
+      "pattern": "你会发现",
+      "type": "literal",
+      "severity": "high",
+      "why": "替读者预演反应，作者并未见过任何读者。",
+      "fix": "删掉，写你看到的事实。"
+    },
+    {
+      "id": "pseudo-try-think",
+      "pattern": "不妨(?:想想|试试|设想)",
+      "type": "regex",
+      "label": "不妨想想",
+      "severity": "medium",
+      "why": "邀请读者替作者完成论证。",
+      "fix": "自己把那个例子写出来。"
+    },
+    {
+      "id": "pseudo-must-say",
+      "pattern": "不得不说",
+      "type": "literal",
+      "severity": "high",
+      "why": "宣告自己有话憋着，其实没有阻力。",
+      "fix": "删掉，直接说。"
+    },
+    {
+      "id": "pseudo-can-be-called",
+      "pattern": "堪称",
+      "type": "literal",
+      "severity": "medium",
+      "why": "夸张的书面评价，常配一个并不成立的比喻。",
+      "fix": "删掉评价，写事实。"
+    },
+    {
+      "id": "pseudo-one-sentence",
+      "pattern": "一句话[，,]",
+      "type": "regex",
+      "label": "一句话，",
+      "severity": "high",
+      "why": "宣布要压缩，后面那句通常还是三行。",
+      "fix": "删掉，直接给那一句。"
+    },
+    {
+      "id": "pseudo-simply-put",
+      "pattern": "简单(?:来)?说[，,]",
+      "type": "regex",
+      "label": "简单说，",
+      "severity": "medium",
+      "why": "同上，且暗示前面说得太复杂——那前面就该删。",
+      "fix": "删掉，改前面。"
+    },
+    {
+      "id": "pseudo-anecdote",
+      "pattern": "(?:有个插曲|顺带一提|这里有个细节)",
+      "type": "regex",
+      "label": "有个插曲 / 顺带一提",
+      "severity": "medium",
+      "why": "标注「这是闲笔」，读者于是知道可以跳过。",
+      "fix": "要么并进正文，要么删。"
+    },
+    {
+      "id": "pseudo-speak-human",
+      "pattern": "说人话就是",
+      "type": "literal",
+      "severity": "high",
+      "why": "先承认前面不是人话，再给一句更短的版本。",
+      "fix": "删掉前言，只留后面那句。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "pseudo-i-just",
+      "pattern": "我(?:只)?负责[^。！？\\n]{0,10}",
+      "type": "regex",
+      "label": "我只负责……",
+      "severity": "medium",
+      "why": "先把责任范围划出来，姿态比内容多。",
+      "fix": "删掉，写负责的具体内容。",
+      "source": "shuorenhua"
+    }
+  ]
+}

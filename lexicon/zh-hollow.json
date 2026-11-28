@@ -1,0 +1,341 @@
+{
+  "id": "zh-hollow",
+  "name": "空洞判断",
+  "summary": "用最大号的词下最小的结论。词越大，越不需要证据。",
+  "items": [
+    {
+      "id": "hollow-essentially",
+      "pattern": "本质上",
+      "type": "literal",
+      "severity": "high",
+      "why": "宣称看到了本质，通常只是换了个说法。",
+      "fix": "删掉，写可观察的差别。"
+    },
+    {
+      "id": "hollow-after-all",
+      "pattern": "归根结底",
+      "type": "literal",
+      "severity": "high",
+      "why": "同上，多一层收束姿态。",
+      "fix": "删掉。"
+    },
+    {
+      "id": "hollow-in-a-sense",
+      "pattern": "从某种意义上(?:说|讲|来看)",
+      "type": "regex",
+      "label": "从某种意义上说",
+      "severity": "high",
+      "why": "先声明「某种」，再把话说满。",
+      "fix": "删掉，写清哪种意义。"
+    },
+    {
+      "id": "hollow-to-some-extent",
+      "pattern": "在一定程度上",
+      "type": "literal",
+      "severity": "high",
+      "why": "程度不明，等于免责声明。",
+      "fix": "给出范围或删掉。"
+    },
+    {
+      "id": "hollow-crucial",
+      "pattern": "至关重要",
+      "type": "literal",
+      "severity": "high",
+      "why": "重要到什么程度？没有下文。",
+      "fix": "写不做会怎样。"
+    },
+    {
+      "id": "hollow-indispensable",
+      "pattern": "不可或缺",
+      "type": "literal",
+      "severity": "high",
+      "why": "同上，四字成语代替论证。",
+      "fix": "写缺了会坏在哪。"
+    },
+    {
+      "id": "hollow-pivotal",
+      "pattern": "举足轻重",
+      "type": "literal",
+      "severity": "high",
+      "why": "同上。",
+      "fix": "删掉。"
+    },
+    {
+      "id": "hollow-empower",
+      "pattern": "赋能",
+      "type": "literal",
+      "severity": "high",
+      "why": "互联网黑话，指代一切「让……变得更好」。",
+      "fix": "写具体给了什么能力。"
+    },
+    {
+      "id": "hollow-lever",
+      "pattern": "抓手",
+      "type": "literal",
+      "severity": "high",
+      "why": "把具体动作抽象成一个权力隐喻。",
+      "fix": "写那个具体动作。"
+    },
+    {
+      "id": "hollow-loop",
+      "pattern": "闭环",
+      "type": "literal",
+      "severity": "high",
+      "why": "听起来完整，实际只表示「首尾都做了」。",
+      "fix": "写清从哪到哪。"
+    },
+    {
+      "id": "hollow-ecology",
+      "pattern": "(?:打造|构建|形成)[^。！？\\n]{0,8}生态",
+      "type": "regex",
+      "label": "打造……生态",
+      "severity": "high",
+      "why": "「生态」需要的规模，多数项目没有。",
+      "fix": "写有几个合作方、几个接口。"
+    },
+    {
+      "id": "hollow-all-round",
+      "pattern": "全方位",
+      "type": "literal",
+      "severity": "high",
+      "why": "覆盖所有方向，等于一个方向也没指。",
+      "fix": "写出覆盖的那几个方向。"
+    },
+    {
+      "id": "hollow-multi-dim",
+      "pattern": "多维度",
+      "type": "literal",
+      "severity": "high",
+      "why": "同上。",
+      "fix": "列出维度名。"
+    },
+    {
+      "id": "hollow-deep-integration",
+      "pattern": "深度融合",
+      "type": "literal",
+      "severity": "high",
+      "why": "「深度」无法测量。",
+      "fix": "写接口、数据、频率。"
+    },
+    {
+      "id": "hollow-greatly",
+      "pattern": "极大地",
+      "type": "literal",
+      "severity": "high",
+      "why": "程度副词填补缺失的数据。",
+      "fix": "给数字，或删掉。"
+    },
+    {
+      "id": "hollow-significantly",
+      "pattern": "显著地",
+      "type": "literal",
+      "severity": "high",
+      "why": "统计学术语被当形容词用，且没有检验。",
+      "fix": "给前后对比数值。"
+    },
+    {
+      "id": "hollow-effectively",
+      "pattern": "有效地",
+      "type": "literal",
+      "severity": "high",
+      "why": "「有效」需要有效性的证据。",
+      "fix": "写结果。"
+    },
+    {
+      "id": "hollow-further",
+      "pattern": "进一步",
+      "type": "literal",
+      "severity": "medium",
+      "why": "其余都留着，只加个「进一步」装作有递进。",
+      "fix": "删掉，或写清比上一步多了什么。"
+    },
+    {
+      "id": "hollow-foundation",
+      "pattern": "奠定了基础",
+      "type": "literal",
+      "severity": "high",
+      "why": "盖楼隐喻，任何东西都能成为基础。",
+      "fix": "写后来谁用了它、怎么用。"
+    },
+    {
+      "id": "hollow-strong-support",
+      "pattern": "提供了有力(?:的)?(?:支撑|保障)",
+      "type": "regex",
+      "label": "提供了有力支撑",
+      "severity": "high",
+      "why": "「有力」是自我评价。",
+      "fix": "写支撑了什么结论、数据在哪。"
+    },
+    {
+      "id": "hollow-direction",
+      "pattern": "指明了方向",
+      "type": "literal",
+      "severity": "medium",
+      "why": "方向对不对，作者不负责。",
+      "fix": "写具体的下一步。"
+    },
+    {
+      "id": "hollow-build",
+      "pattern": "打造",
+      "type": "literal",
+      "severity": "medium",
+      "why": "把「做」说成「打造」，规模立刻虚高一档。",
+      "fix": "用「做」「写」「搭」。"
+    },
+    {
+      "id": "hollow-assist",
+      "pattern": "助力",
+      "type": "literal",
+      "severity": "medium",
+      "why": "同上，且主语通常是作者自己。",
+      "fix": "写它实际做了什么。"
+    },
+    {
+      "id": "hollow-focus-on",
+      "pattern": "聚焦于|聚焦在",
+      "type": "regex",
+      "label": "聚焦于",
+      "severity": "medium",
+      "why": "宣称聚焦，往往什么都没排除。",
+      "fix": "写不做什么。"
+    },
+    {
+      "id": "hollow-fully-improve",
+      "pattern": "全面(?:提升|优化|升级)",
+      "type": "regex",
+      "label": "全面提升",
+      "severity": "medium",
+      "why": "「全面」意味着没有重点。",
+      "fix": "写提升的那一项和幅度。"
+    },
+    {
+      "id": "hollow-give-play",
+      "pattern": "充分发挥",
+      "type": "literal",
+      "severity": "medium",
+      "why": "公文腔，主语通常是「优势」「作用」。",
+      "fix": "写具体用途。"
+    },
+    {
+      "id": "hollow-solve",
+      "pattern": "有效解决",
+      "type": "literal",
+      "severity": "medium",
+      "why": "解决没解决，要看复现。",
+      "fix": "写复现步骤和结果。"
+    },
+    {
+      "id": "hollow-significance",
+      "pattern": "具有(?:重要|深远)(?:的)?意义",
+      "type": "regex",
+      "label": "具有重要意义",
+      "severity": "high",
+      "why": "意义是什么，从来不写。",
+      "fix": "写对谁有用、怎么用。"
+    },
+    {
+      "id": "hollow-no-doubt",
+      "pattern": "毋庸置疑|毫无疑问",
+      "type": "regex",
+      "label": "毋庸置疑",
+      "severity": "high",
+      "why": "用「不用怀疑」代替论证，恰恰说明值得怀疑。",
+      "fix": "删掉。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "hollow-eye-catching",
+      "pattern": "令人瞩目",
+      "type": "literal",
+      "severity": "high",
+      "why": "谁在瞩目？没有主体。",
+      "fix": "删掉，保留事实。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "hollow-amazing",
+      "pattern": "令人惊叹|令人震撼",
+      "type": "regex",
+      "label": "令人惊叹",
+      "severity": "high",
+      "why": "替读者规定情绪反应。",
+      "fix": "删掉，写造成惊叹的事实。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "hollow-meaning-extraordinary",
+      "pattern": "意义非凡",
+      "type": "literal",
+      "severity": "high",
+      "why": "同上，四字评价代替意义。",
+      "fix": "写清什么意义。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "hollow-unprecedented",
+      "pattern": "前所未有|史无前例",
+      "type": "regex",
+      "label": "前所未有",
+      "severity": "high",
+      "why": "绝对化判断，需要完整的历史比较。",
+      "fix": "给对比数据，或删掉。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "hollow-key-role",
+      "pattern": "发挥着?关键(?:的)?作用",
+      "type": "regex",
+      "label": "发挥着关键作用",
+      "severity": "high",
+      "why": "「关键」和「作用」两个词都很空。",
+      "fix": "写它具体改变了什么。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "hollow-underlying-logic",
+      "pattern": "底层逻辑",
+      "type": "literal",
+      "severity": "high",
+      "why": "互联网黑话，指代「原因」。",
+      "fix": "用「原因」「原理」。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "hollow-granularity",
+      "pattern": "颗粒度",
+      "type": "literal",
+      "severity": "medium",
+      "why": "管理黑话，指代「细到什么程度」。",
+      "fix": "用「细节程度」。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "hollow-precipitate",
+      "pattern": "沉淀(?:下来|出)?",
+      "type": "regex",
+      "label": "沉淀",
+      "severity": "medium",
+      "why": "把「积累」说成「沉淀」，暗示有长期价值。",
+      "fix": "用「积累」「记录」。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "hollow-pain-point",
+      "pattern": "痛点",
+      "type": "literal",
+      "severity": "medium",
+      "why": "指代「问题」，但听起来更值得做。",
+      "fix": "用「问题」，并写清是什么问题。",
+      "source": "shuorenhua"
+    },
+    {
+      "id": "hollow-link",
+      "pattern": "链路",
+      "type": "literal",
+      "severity": "medium",
+      "why": "把「流程」说成「链路」，显得像系统设计。",
+      "fix": "用「流程」「路径」。",
+      "source": "shuorenhua"
+    }
+  ]
+}

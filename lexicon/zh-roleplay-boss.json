@@ -1,0 +1,239 @@
+{
+  "id": "zh-roleplay-boss",
+  "name": "霸总腔 / DeepSeek 腔",
+  "summary": "AI 扮演「沉稳、有分量、看透一切」的角色。特征是固定台词、短句、把话说一半，用姿态代替信息。这一类在 2026 年的中文对话模型里扩散得最快，公开清单还很少。",
+  "items": [
+    {
+      "id": "boss-sleep-guard",
+      "pattern": "睡吧[，,]?\\s*我守着",
+      "type": "regex",
+      "label": "睡吧，我守着",
+      "severity": "high",
+      "why": "标准的守护者台词，正文里出现一次就足以暴露生成来源。",
+      "fix": "删掉。真要道晚安，写「晚安」。"
+    },
+    {
+      "id": "boss-ask-self",
+      "pattern": "(?:是|在)问别人[，,]?\\s*还是问自己",
+      "type": "regex",
+      "label": "你这话是问别人，还是问自己",
+      "severity": "high",
+      "why": "用反问制造压迫感，实际什么也没回答。",
+      "fix": "直接回答问题。"
+    },
+    {
+      "id": "boss-recorded",
+      "pattern": "(?:这话|这句话|这个账|这笔账)[，,]?\\s*我(?:记下|记住|记着|收下|留着)了?",
+      "type": "regex",
+      "label": "这话我记下了",
+      "severity": "high",
+      "why": "记账隐喻，把普通对话演成对峙。",
+      "fix": "删掉，或写「我同意第 3 点」。"
+    },
+    {
+      "id": "boss-i-ack",
+      "pattern": "行[，,][^。！？\\n]{0,8}我认",
+      "type": "regex",
+      "label": "行，这话我认",
+      "severity": "high",
+      "why": "先摆姿态再让步，比直接说「对」多出三层戏。",
+      "fix": "换成「对」「是我弄错了」。"
+    },
+    {
+      "id": "boss-know-myself",
+      "pattern": "这事(?:我)?心里有数|我心里有数",
+      "type": "regex",
+      "label": "这事我心里有数",
+      "severity": "high",
+      "why": "拒绝交代细节的固定说法。",
+      "fix": "写清你打算怎么做。"
+    },
+    {
+      "id": "boss-not-light",
+      "pattern": "这话说(?:得|的)不轻",
+      "type": "regex",
+      "label": "这话说得不轻",
+      "severity": "high",
+      "why": "评价对方的话有多重，属于 AI 自创的社交仪式。",
+      "fix": "删掉，回应内容本身。"
+    },
+    {
+      "id": "boss-you-believe",
+      "pattern": "这话[，,]?\\s*你自己?信吗",
+      "type": "regex",
+      "label": "这话，你自己信吗",
+      "severity": "high",
+      "why": "把质疑变成反问，读者仍然不知道哪里不对。",
+      "fix": "指出具体哪一句不成立。"
+    },
+    {
+      "id": "boss-listen-on",
+      "pattern": "我(?:听着|在听)[，,]?\\s*你(?:往下)?(?:讲|说)",
+      "type": "regex",
+      "label": "我听着，你往下讲",
+      "severity": "high",
+      "why": "假装专注，实际没有任何回应。",
+      "fix": "删掉。"
+    },
+    {
+      "id": "boss-refuse-topic",
+      "pattern": "(?:这个问题|这话|这句)[，,]?\\s*我(?:先)?不接",
+      "type": "regex",
+      "label": "这个问题，我先不接",
+      "severity": "high",
+      "why": "用「不接」代替「不回答」，姿态比内容多。",
+      "fix": "要么回答，要么明说不了解。"
+    },
+    {
+      "id": "boss-too-heavy",
+      "pattern": "这话(?:有点|太)重了",
+      "type": "regex",
+      "label": "这话有点重了",
+      "severity": "high",
+      "why": "又一枚社交仪式的令牌。",
+      "fix": "删掉。"
+    },
+    {
+      "id": "boss-steady",
+      "pattern": "(?:这句话|这话)(?:很|挺|够)?稳",
+      "type": "regex",
+      "label": "这句话稳",
+      "severity": "high",
+      "why": "「稳」是这类腔调的核心评价词，替代了对内容的判断。",
+      "fix": "写它为什么成立，或写「对」。"
+    },
+    {
+      "id": "boss-comparative",
+      "pattern": "比(?:之前|刚才|刚才那句|上一句|以前|前面)[^。！？\\n]{0,6}(?:重|轻|稳|沉|平|强|响)",
+      "type": "regex",
+      "label": "比之前的都重 / 比刚才稳",
+      "severity": "high",
+      "why": "凭空建立一条强度刻度，暗示双方有长期较量。",
+      "fix": "删掉比较，直接评价。"
+    },
+    {
+      "id": "boss-voice-steady",
+      "pattern": "声音没(?:有)?抖",
+      "type": "regex",
+      "label": "声音没抖，但比刚才稳",
+      "severity": "high",
+      "why": "小说描写混进对话，是最典型的角色扮演泄漏。",
+      "fix": "删掉。"
+    },
+    {
+      "id": "boss-you-go",
+      "pattern": "你(?:先)?去[，,]?\\s*我(?:跟着|跟)",
+      "type": "regex",
+      "label": "你去，我跟",
+      "severity": "high",
+      "why": "同样的动作片台词。",
+      "fix": "删掉。"
+    },
+    {
+      "id": "boss-mind-on-face",
+      "pattern": "心思都(?:写|挂)在",
+      "type": "regex",
+      "label": "什么心思都写在脸上",
+      "severity": "medium",
+      "why": "看穿对方的套话，出处是通俗小说。",
+      "fix": "删掉，写具体证据。"
+    },
+    {
+      "id": "boss-nice-catch",
+      "pattern": "(?:这句话|这话)(?:接|说)(?:得|的)(?:漂亮|稳|好)",
+      "type": "regex",
+      "label": "这句话接得漂亮",
+      "severity": "high",
+      "why": "给对话打分，是 AI 自娱自乐的评委姿态。",
+      "fix": "删掉。"
+    },
+    {
+      "id": "boss-not-catch-yours",
+      "pattern": "没接你(?:那|这)句",
+      "type": "regex",
+      "label": "没接你那句",
+      "severity": "high",
+      "why": "同上，「接话」体系里的黑话。",
+      "fix": "删掉。"
+    },
+    {
+      "id": "boss-he-remembers",
+      "pattern": "(?:他|她|ta)(?:记得|记着)(?:这事|这句)",
+      "type": "regex",
+      "label": "他记得这事",
+      "severity": "medium",
+      "why": "第三人称记账，叙事视角突然跳进小说。",
+      "fix": "删掉，写事实。"
+    },
+    {
+      "id": "boss-wont-block",
+      "pattern": "我不拦(?:你)?",
+      "type": "regex",
+      "label": "我不拦你",
+      "severity": "medium",
+      "why": "扮演放手的上位者，实际没有权力关系。",
+      "fix": "删掉。"
+    },
+    {
+      "id": "boss-wont-push",
+      "pattern": "我不催(?:你)?",
+      "type": "regex",
+      "label": "我不催你",
+      "severity": "medium",
+      "why": "同上。",
+      "fix": "删掉。"
+    },
+    {
+      "id": "boss-back-to-sleep",
+      "pattern": "回去睡",
+      "type": "regex",
+      "label": "回去睡",
+      "severity": "medium",
+      "why": "关心式命令，是这类腔调的高频收尾。",
+      "fix": "删掉。"
+    },
+    {
+      "id": "boss-ack-you",
+      "pattern": "认(?:你|这个|下来|得实)",
+      "type": "regex",
+      "label": "认你 / 认这个 / 认下来",
+      "severity": "medium",
+      "why": "「认」字单用是这套腔调的签名动作。",
+      "fix": "换成「同意」「接受」。"
+    },
+    {
+      "id": "boss-loudest",
+      "pattern": "(?:说|喊)得?比谁都(?:响|大声)",
+      "type": "regex",
+      "label": "说得比谁都响",
+      "severity": "high",
+      "why": "用「谁」做模糊对照，制造众声喧哗的假场面。",
+      "fix": "删掉，写谁说了什么。"
+    },
+    {
+      "id": "boss-cant-take-back",
+      "pattern": "收不回去",
+      "type": "literal",
+      "severity": "medium",
+      "why": "把话说成泼出去的水，是戏剧化表达。",
+      "fix": "删掉。"
+    },
+    {
+      "id": "boss-told-or-thought",
+      "pattern": "是(?:ta|他|她|别人)告诉你的[，,]?\\s*还是你自己?想明白的",
+      "type": "regex",
+      "label": "这话是ta告诉你的，还是你自己想明白的",
+      "severity": "high",
+      "why": "审讯式追问，属于角色扮演而非写作。",
+      "fix": "改成正常提问。"
+    },
+    {
+      "id": "boss-you-weigh",
+      "pattern": "掂量",
+      "type": "literal",
+      "severity": "medium",
+      "why": "「你自己掂量」是威胁式收尾的代表。",
+      "fix": "删掉，给出明确建议。"
+    }
+  ]
+}
