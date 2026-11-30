@@ -2,7 +2,7 @@
 
 中文 AI 八股词表。给 AI 的负面提示词，给文稿的扫描器。
 
-15 类、249 条中文 AI 高频表达，每条带判定方式和改法。词表是唯一事实来源，负面提示词、扫描器、目录都由它生成。
+16 类、258 条中文 AI 高频表达，每条带判定方式和改法。词表是唯一事实来源，负面提示词、扫描器、目录都由它生成。
 
 ```
 lexicon/*.json  ──build.py──▶  dist/negative-prompt.zh.md   ← 直接粘进提示词
@@ -117,7 +117,7 @@ curl -O https://cdn.jsdelivr.net/gh/heyuan29171/feg@main/dist/lexicon.json
 
 ```
 feg/
-├─ lexicon/              15 个 JSON，唯一事实来源
+├─ lexicon/              16 个 JSON，唯一事实来源
 ├─ dist/                 生成物，不要手改
 │  ├─ negative-prompt.zh.md
 │  ├─ negative-prompt.zh.txt

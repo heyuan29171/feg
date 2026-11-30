@@ -16,6 +16,7 @@ VERSION_FILE = ROOT / "VERSION"
 CATEGORY_ORDER = [
     "zh-connective",
     "zh-structure",
+    "zh-heading",
     "zh-contrast",
     "zh-purpose",
     "zh-pseudo-human",
