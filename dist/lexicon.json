@@ -1789,7 +1789,7 @@
         },
         {
           "id": "red-only-once",
-          "pattern": "只[^。！？\\n]{0,6}(?:一次|唯一)",
+          "pattern": "只[^。！？\\n]{0,12}(?:一次|唯一)",
           "type": "regex",
           "label": "只……一次 / 只……唯一",
           "severity": "medium",
@@ -1816,7 +1816,7 @@
         },
         {
           "id": "red-pronoun",
-          "pattern": "它(?:会|将|可以|只|在|把)",
+          "pattern": "它(?=会|将|可以|只|在|把|跑|自|就)",
           "type": "regex",
           "label": "它 + 助动词（它会自动……）",
           "severity": "low",
