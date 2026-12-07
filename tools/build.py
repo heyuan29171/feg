@@ -25,6 +25,7 @@ CATEGORY_ORDER = [
     "zh-meta",
     "zh-unsourced",
     "zh-engineer",
+    "zh-redundant",
     "zh-counselor",
     "zh-translation",
     "zh-roleplay-boss",
