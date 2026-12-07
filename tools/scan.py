@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SEVERITY_RANK = {"high": 0, "medium": 1, "low": 2}
 TEXT_SUFFIXES = {".md", ".markdown", ".txt", ".rst", ""}
 SKIP_DIRS = {".git", "__pycache__", ".venv", "venv", "node_modules"}
+IGNORE_MARKER = "feg:ignore"
 
 
 def load_rules() -> list[dict]:
@@ -70,7 +71,7 @@ def iter_units(path: Path, allow_docx: bool):
             return
         for idx, para in enumerate(Document(str(path)).paragraphs, start=1):
             text = para.text.strip()
-            if text:
+            if text and IGNORE_MARKER not in text:
                 yield idx, text
         return
 
@@ -80,7 +81,7 @@ def iter_units(path: Path, allow_docx: bool):
         if stripped.startswith("```") or stripped.startswith("~~~"):
             in_fence = not in_fence
             continue
-        if in_fence or not stripped:
+        if in_fence or not stripped or IGNORE_MARKER in raw:
             continue
         yield lineno, raw
 

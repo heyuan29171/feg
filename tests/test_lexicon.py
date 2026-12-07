@@ -73,6 +73,15 @@ class ScanTest(unittest.TestCase):
         hits = self.hits("fenced-sample.md")
         self.assertEqual(hits, [], "代码块内的内容不应被扫描")
 
+    def test_negation_clause_rule(self):
+        hits = self.hits("negation-sample.md")
+        ids = {h["id"] for h in hits}
+        self.assertIn("neg-clause-after-main", ids, "主句 + 否定分句必须命中")
+        self.assertIn("neg-synonym-family", ids, "同义替换（不用/不需要）必须命中")
+        lines = {h["line"] for h in hits}
+        self.assertNotIn(15, lines, "带 feg:ignore 的行应跳过")
+        self.assertNotIn(17, lines, "带 feg:ignore 的行应跳过")
+
 
 if __name__ == "__main__":
     unittest.main()
