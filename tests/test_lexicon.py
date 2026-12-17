@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -73,6 +74,18 @@ class ScanTest(unittest.TestCase):
         hits = self.hits("fenced-sample.md")
         self.assertEqual(hits, [], "代码块内的内容不应被扫描")
 
+    def test_negation_does_not_split_adjective(self):
+        # “不必要的”修饰名词，不是让读者“不必”执行某个动作。
+        ids = {"neg-clause-after-main", "neg-synonym-family"}
+        rules = {r["id"]: r["regex"] for r in self.rules if r["id"] in ids}
+        self.assertEqual(set(rules), ids)
+        for rule_id, pattern in rules.items():
+            with self.subTest(rule=rule_id):
+                self.assertIsNone(pattern.search("列出全部问题，不必要的追问另计。"))
+                self.assertIsNone(pattern.search("统计不必要的提问。"))
+                self.assertIsNotNone(pattern.search("材料已经收到，不必重复提交。"))
+                self.assertIsNotNone(pattern.search("材料已经收到，不必要求全员重交。"))
+
     def test_negation_clause_rule(self):
         hits = self.hits("negation-sample.md")
         ids = {h["id"] for h in hits}
@@ -81,6 +94,19 @@ class ScanTest(unittest.TestCase):
         lines = {h["line"] for h in hits}
         self.assertNotIn(15, lines, "带 feg:ignore 的行应跳过")
         self.assertNotIn(17, lines, "带 feg:ignore 的行应跳过")
+
+    def test_directory_skip_only_applies_inside_target(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            project = Path(tmp) / "node_modules" / "project"
+            nested_skip = project / "nested" / "node_modules"
+            nested_skip.mkdir(parents=True)
+            (project / "doc.md").write_text("正文。\n", encoding="utf-8")
+            (nested_skip / "skip.md").write_text("跳过。\n", encoding="utf-8")
+            found = [
+                path.relative_to(project).as_posix()
+                for path in scan.iter_files([str(project)], allow_docx=False)
+            ]
+            self.assertEqual(found, ["doc.md"])
 
 
 if __name__ == "__main__":

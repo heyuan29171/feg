@@ -140,7 +140,7 @@ def build_lexicon_json(categories: list[dict], version: str) -> str:
     payload = {
         "name": "feg",
         "version": version,
-        "description": "中文 AI 八股词表：用于生成负面提示词和扫描文稿。",
+        "description": "中文文稿风格复核词表：提供候选表达和扫描线索，不判断作者身份。",
         "license": "MIT",
         "homepage": "https://github.com/heyuan29171/feg",
         "categories": [
@@ -156,13 +156,22 @@ def build_lexicon_json(categories: list[dict], version: str) -> str:
     return json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
 
 
+PROMPT_GUIDANCE = (
+    "按全文语境复核，下面列的是线索，不是禁词，也不能判断作者身份。",
+    "重点检查连着几个抽象承诺、反复用同一句式抬高结论、改写后信息量没有增加的段落。",
+    "能具体写，就写做了什么、影响谁、依据是什么；没有证据就收窄结论或说明待核实，不补造数字。",
+    "专业术语、有实际区别的对照、必要的条件和限制应保留。不要只换同义词。",
+)
+
+
 def build_negative_prompt_md(categories: list[dict], version: str) -> str:
     total = sum(len(c["items"]) for c in categories)
     lines = [
         "# 中文 AI 八股负面提示词",
         "",
         f"> feg v{version} · {len(categories)} 类 · {total} 条。由 `lexicon/` 生成，不要手改。",
-        "> 标【】的是句式模板，不要照这个结构造句；其余是字面表达，不要出现。",
+        "> 标【】的是句式模板；字面提示也要放回原文判断。",
+        *(f"> {line}" for line in PROMPT_GUIDANCE),
         "",
     ]
     for cat in categories:
@@ -176,7 +185,7 @@ def build_negative_prompt_md(categories: list[dict], version: str) -> str:
 
 
 def build_negative_prompt_txt(categories: list[dict]) -> str:
-    out = []
+    out = [*PROMPT_GUIDANCE, ""]
     for cat in categories:
         out.append(cat["name"] + "：" + "、".join(entry_label(i) for i in sort_items(cat["items"])))
     return "\n".join(out) + "\n"
