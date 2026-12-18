@@ -56,7 +56,14 @@ def iter_files(targets: list[str], allow_docx: bool):
                 elif child.suffix.lower() in TEXT_SUFFIXES:
                     yield child
         elif path.is_file():
-            yield path
+            suffix = path.suffix.lower()
+            if suffix == ".docx":
+                if allow_docx:
+                    yield path
+            elif suffix in TEXT_SUFFIXES:
+                yield path
+            else:
+                print(f"跳过不支持的文件类型：{target}", file=sys.stderr)
         else:
             print(f"跳过不存在的路径：{target}", file=sys.stderr)
 

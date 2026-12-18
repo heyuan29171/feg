@@ -5,6 +5,8 @@ from __future__ import annotations
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stderr
+from io import StringIO
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -107,6 +109,22 @@ class ScanTest(unittest.TestCase):
                 for path in scan.iter_files([str(project)], allow_docx=False)
             ]
             self.assertEqual(found, ["doc.md"])
+
+    def test_explicit_file_respects_supported_suffixes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            doc = root / "sample.MD"
+            doc.write_text("正文。\n", encoding="utf-8")
+            code = root / "sample.py"
+            code.write_text("值得注意的是\n", encoding="utf-8")
+            docx = root / "sample.docx"
+            docx.write_text("placeholder", encoding="utf-8")
+
+            self.assertEqual(list(scan.iter_files([str(doc)], allow_docx=False)), [doc])
+            self.assertEqual(list(scan.iter_files([str(docx)], allow_docx=False)), [])
+            self.assertEqual(list(scan.iter_files([str(docx)], allow_docx=True)), [docx])
+            with redirect_stderr(StringIO()):
+                self.assertEqual(list(scan.iter_files([str(code)], allow_docx=False)), [])
 
 
 if __name__ == "__main__":
