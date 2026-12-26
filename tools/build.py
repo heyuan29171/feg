@@ -219,6 +219,9 @@ def render(categories: list[dict]) -> dict[str, str]:
     version = read_version()
     return {
         "lexicon.json": build_lexicon_json(categories, version),
+        "offline.html": (ROOT / "tools" / "offline.template.html").read_text(encoding="utf-8").replace(
+            "__FEG_DATA__", build_lexicon_json(categories, version).replace("<", "\\u003c")
+        ),
         "negative-prompt.zh.md": build_negative_prompt_md(categories, version),
         "negative-prompt.zh.txt": build_negative_prompt_txt(categories),
         "catalog.md": build_catalog_md(categories, version),

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>feg · 中文文稿复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6ef;color:#243e36;font:16px/1.6 system-ui,sans-serif}
+main{max-width:1150px;margin:auto;padding:clamp(16px,4vw,56px)}header,.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header{border-bottom:1px solid #becac2;padding-bottom:16px}header strong{font:bold 36px Georgia;letter-spacing:-2px}
+small,.meta{font-size:14px;color:#4c655e}header small{margin-left:auto}
+h1{font:600 clamp(25px,4vw,40px)/1.2 serif;margin:32px 0 10px}
+p{margin:8px 0 24px}.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:24px}
+textarea,button,select{font:inherit;color:inherit;border:1px solid #b4c2b8;border-radius:8px;background:white;padding:8px 12px}
+textarea{width:100%;height:50vh;resize:vertical;font:17px/1.9 serif;padding:20px;margin:10px 0}
+button,select{cursor:pointer}button:hover{border-color:#11634d;background:#eff7f3}
+#run{background:#185c47;color:white;border-color:#185c47;padding-inline:24px}
+#results{max-height:58vh;overflow:auto;padding:2px}#results button{display:block;width:100%;text-align:left;margin-bottom:10px;padding:15px;overflow-wrap:anywhere}
+#results strong,#results small{display:block}#results strong{font-size:18px;color:#8b411c;margin:6px 0}
+section{min-width:0}.bar{min-height:45px}.bar span{margin-right:auto}
+@media(max-width:760px){.grid{grid-template-columns:1fr}textarea{height:35vh}header small{margin-left:0}}
+</style></head>
+<body><main>
+<header><strong>feg</strong> 中文文稿复核 <small id="version"></small></header>
+<h1>逐句看看，哪些话值得改？</h1>
+<p>在浏览器里按词表逐项查找。文稿留在本机，页面不会保存输入。请结合上下文判断是否修改。</p>
+<div class="grid">
+<section>
+<div class="bar"><label for="draft">文稿</label><span id="length" class="meta"></span><button id="sample">试用示例</button><button id="clear">清空</button></div>
+<textarea id="draft" spellcheck="false" maxlength="100000" placeholder="粘贴中文或 Markdown 文稿，最多 10 万字符"></textarea>
+<div class="bar"><label><input type="checkbox" id="omit" checked> 略过引文和行内代码</label><button id="run">扫描文稿</button></div>
+</section>
+<section>
+<div class="bar"><span id="count" role="status">等待扫描</span><select id="severity" aria-label="复核级别"><option value="0">全部级别</option><option value="1">高和中</option><option value="2">仅高</option></select></div>
+<div id="results" class="meta">点击结果可选中原文。</div>
+</section>
+</div>
+</main>
+<script id="rules" type="application/json">__FEG_DATA__</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const data = JSON.parse($("rules").textContent);
+const rules = data.categories.flatMap(category => category.items.map(item => {
+  const pattern = item.type === "literal" ? item.pattern.replace(/[.*+?^$(){}|[\]\\]/g, "\\$&") : item.pattern.replace(/\\U([0-9A-Fa-f]{8})/g, "\\u{$1}");
+  return {...item, category:category.name, re:new RegExp(pattern, "gu")};
+}));
+$("version").textContent = "离线词表 · v" + data.version + " · " + rules.length + " 条";
+const draft = $("draft");
+function reset() {
+  $("length").textContent = draft.value.length + " / 100000";
+  $("results").textContent = "点击结果可选中原文。";
+  $("count").textContent = "等待扫描";
+}
+function scan() {
+  const scores = {high:2, medium:1, low:0}, labels = {high:"高",medium:"中",low:"低"};
+  let offset = 0, fence = "", count = 0;
+  const output = $("results");
+  output.replaceChildren();
+  for (const [index, line] of draft.value.split("\n").entries()) {
+    const start = offset;
+    offset += line.length + 1;
+    const marker = line.trim().match(/^(\x60{3,}|~{3,})(.*)$/u);
+    if (fence) {
+      if (marker && marker[1].startsWith(fence) && !marker[2].trim()) fence = "";
+      continue;
+    }
+    if (marker) { fence = marker[1]; continue; }
+    if (line.includes("feg:ignore") || ($("omit").checked && /^\s*>/.test(line))) continue;
+    const visible = $("omit").checked ? line.replace(/「[^」]*」|『[^』]*』|“[^”]*”|"[^"]*"|(\x60+)(?!\x60)(.+?)(?<!\x60)\1(?!\x60)/gu, m => " ".repeat(m.length)) : line;
+    const matches = [];
+    for (const rule of rules) {
+      if (scores[rule.severity] < Number($("severity").value)) continue;
+      for (const m of visible.matchAll(rule.re)) {
+        if (++count <= 300) matches.push({rule, pos:m.index, size:m[0].length});
+      }
+    }
+    for (const {rule,pos,size} of matches.sort((a,b) => a.pos-b.pos)) {
+      const button = document.createElement("button");
+      const meta = document.createElement("small"), text = document.createElement("strong");
+      meta.textContent = "第 " + (index+1) + " 行 · " + labels[rule.severity] + " · " + rule.category;
+      text.textContent = line.slice(pos, pos + size);
+      button.append(meta,text,rule.why + " " + rule.fix);
+      button.onclick = () => {
+        draft.focus();
+        draft.setSelectionRange(start + pos, start + pos + size);
+        draft.scrollTop = 0;
+        if (index) draft.scrollTop = Math.max(0, index * parseFloat(getComputedStyle(draft).lineHeight) - draft.clientHeight/2);
+      };
+      output.append(button);
+    }
+  }
+  $("count").textContent = count + " 处候选" + (count > 300 ? "，显示前 300 处" : "");
+  if (!count) output.textContent = "当前条件下没有匹配项。";
+}
+draft.oninput = reset;
+$("clear").onclick = () => { draft.value=""; reset(); draft.focus(); };
+$("sample").onclick = () => {
+  if (draft.value && !confirm("要用示例替换当前文稿吗？")) return;
+  draft.value = "值得注意的是，测试人员重放了 32 次请求。\n“总而言之”是这段引文中的原话。";
+  reset(); scan();
+};
+$("run").onclick = scan;
+$("severity").onchange = $("omit").onchange = scan;
+reset();
+</script>
+</body></html>

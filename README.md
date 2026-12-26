@@ -62,7 +62,56 @@ python tools/scan.py 手册.docx                 # 需要可选安装 python-doc
 
 两个模式都支持 `--json`、`--category` 和 `--fail-on`。默认有 `high` 提示时退出码为 1；老流水线若仍需要逐词扫描，请显式加 `--profile lexicon`。只做带提示的人工检查可用 `--fail-on none`。
 
-### 3. 当依赖
+### 3. 网页、演示稿和 PDF
+
+```bash
+python tools/scan.py 报告.html 答辩.pptx --json
+python tools/scan.py 论文.pdf --exclude-references
+python tools/scan.py 文稿.md --exclude-quotes --exclude-code --config feg.json
+```
+
+HTML 和 PPTX 只用 Python 标准库。PDF 另装 `pypdf`，Word 另装 `python-docx`。图片里的文字请先用 OCR 提取。读文件失败或配置无效时，命令返回 2，错误写入标准错误流。
+
+- HTML 读取静态正文，按文本块起始行定位。会跳过脚本、样式、模板和常见隐藏标签。页面依赖脚本或外部样式时，结果可能与浏览器显示不同。
+- PPTX 按放映顺序读取文本框和表格，略过演讲备注。JSON 的 `slide` 表示幻灯片序号。
+- PDF 按提取出的文本行扫描，JSON 的 `page` 表示页码。分栏和断行可能影响匹配。PPTX 和 PDF 的列号均相对于当前文本行。
+- `--exclude-quotes` 跳过单行引号内容和引用块。`--exclude-code` 跳过行内代码和 HTML 代码块。Markdown 围栏代码默认跳过。
+- `--exclude-references` 识别独占一行的“参考文献”“引用文献”“References”及“Bibliography”。Markdown 和 HTML 标题可在同级或更高级标题处恢复扫描，普通文本标题会跳过其后全部内容。
+
+项目配置示例 `feg.json` 如下。
+
+```json
+{
+  "allow": ["操作系统底层逻辑课程"],
+  "ignore_ids": ["conn-notably"],
+  "terms": [
+    {"text": "暂定名称", "severity": "high", "why": "交稿前填入已确认的项目名称。"}
+  ]
+}
+```
+
+`allow` 遮住允许的原文并保留列号。`ignore_ids` 忽略整条规则。`terms` 只匹配原文，默认级别为 medium。两种扫描模式均会检查项目词条。单独检查项目词条可加 `--category custom`。
+
+### 4. 离线网页和 MCP
+
+下载 [offline.html](dist/offline.html) 并在本地打开，粘贴文稿后点“扫描文稿”。点击结果可选中原句中的对应文字。这个单文件页面使用逐词模式，数据留在浏览器中。上下文复核请用命令行或 MCP。
+
+在虚拟环境中安装 `python -m pip install "mcp>=1.12,<3"`。在支持 stdio 的客户端中填入解释器和脚本的绝对路径，例如下方配置。
+
+```json
+{
+  "mcpServers": {
+    "feg": {
+      "command": "D:/code/program/feg/.venv/Scripts/python.exe",
+      "args": ["D:/code/program/feg/tools/mcp_server.py"]
+    }
+  }
+}
+```
+
+工具 `scan_text` 接收 `text` 和可选的 `profile`，默认按上下文复核。可将 `exclude_quotes`、`exclude_code`、`exclude_references` 分别设为 false 关闭额外过滤。每次最多接收 10 万字符，返回总数和前 300 条结果。客户端只能提交文字，不能指定文件路径。
+
+### 5. 当依赖
 
 ```bash
 # 直连
@@ -138,10 +187,12 @@ feg/
 │  ├─ negative-prompt.zh.md
 │  ├─ negative-prompt.zh.txt
 │  ├─ lexicon.json
+│  ├─ offline.html
 │  └─ catalog.md
 ├─ tools/
 │  ├─ build.py           词表 → dist
-│  └─ scan.py            扫描 md / txt / docx
+│  ├─ mcp_server.py      stdio 服务
+│  └─ scan.py            扫描文稿
 ├─ tests/                词表校验 + 派生文件一致性 + 扫描用例
 ├─ docs/SOURCES.md       每条依据的出处与许可
 └─ VERSION
@@ -153,6 +204,8 @@ feg/
 python tools/build.py          # 生成 dist/
 python tools/build.py --check  # 检查 dist/ 是否最新（CI 用）
 python -m unittest discover -s tests
+# 安装 Playwright 后可用本机 Edge 断网验证网页
+python tests/check_browser.py msedge
 ```
 
 加词条：改 `lexicon/*.json` → 跑 build → 跑测试。分类顺序在 `tools/build.py` 的 `CATEGORY_ORDER` 里。

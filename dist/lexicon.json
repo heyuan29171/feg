@@ -1,6 +1,6 @@
 {
   "name": "feg",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "中文文稿风格复核词表：提供候选表达和扫描线索，不判断作者身份。",
   "license": "MIT",
   "homepage": "https://github.com/heyuan29171/feg",

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""扫描中文文稿中的模板化表达。零依赖；docx 需要可选安装 python-docx。
+"""扫描中文文稿中的模板化表达。PDF 和 Word 需要可选依赖。
 
 用法：
     python tools/scan.py 文稿.md
@@ -17,13 +17,15 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from documents import Filters, PAGED, SPECIAL, source, filtered
+from project import project_config
 from build import LexiconError, load_categories, validate  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SEVERITY_RANK = {"high": 0, "medium": 1, "low": 2}
 TEXT_SUFFIXES = {".md", ".markdown", ".txt", ".rst", ""}
 SKIP_DIRS = {".git", "__pycache__", ".venv", "venv", "node_modules"}
-IGNORE_MARKER = "feg:ignore"
+SUPPORTED = TEXT_SUFFIXES | SPECIAL
 
 
 def load_rules() -> list[dict]:
@@ -53,14 +55,14 @@ def iter_files(targets: list[str], allow_docx: bool):
                 if child.suffix.lower() == ".docx":
                     if allow_docx:
                         yield child
-                elif child.suffix.lower() in TEXT_SUFFIXES:
+                elif child.suffix.lower() in SUPPORTED:
                     yield child
         elif path.is_file():
             suffix = path.suffix.lower()
             if suffix == ".docx":
                 if allow_docx:
                     yield path
-            elif suffix in TEXT_SUFFIXES:
+            elif suffix in SUPPORTED:
                 yield path
             else:
                 print(f"跳过不支持的文件类型：{target}", file=sys.stderr)
@@ -68,41 +70,18 @@ def iter_files(targets: list[str], allow_docx: bool):
             print(f"跳过不存在的路径：{target}", file=sys.stderr)
 
 
-def iter_units(path: Path, allow_docx: bool):
-    """产出 (行号, 文本)。md 跳过 fenced code block。"""
-    if path.suffix.lower() == ".docx":
-        if not allow_docx:
-            return
-        try:
-            from docx import Document  # type: ignore
-        except ImportError:
-            print(f"{path}: 未安装 python-docx，跳过", file=sys.stderr)
-            return
-        for idx, para in enumerate(Document(str(path)).paragraphs, start=1):
-            text = para.text.strip()
-            if text and IGNORE_MARKER not in text:
-                yield idx, text
+def iter_units(path: Path, allow_docx: bool, filters=Filters()):
+    suffix = path.suffix.lower()
+    if suffix == ".docx" and not allow_docx:
         return
-
-    fence = None
-    for lineno, raw in enumerate(path.read_text(encoding="utf-8-sig", errors="replace").splitlines(), start=1):
-        stripped = raw.strip()
-        marker = re.match(r"^(`{3,}|~{3,})(.*)$", stripped)
-        if fence is not None:
-            if marker and marker[1][0] == fence[0] and len(marker[1]) >= fence[1] and not marker[2].strip():
-                fence = None
-            continue
-        if marker:
-            fence = (marker[1][0], len(marker[1]))
-            continue
-        if not stripped or IGNORE_MARKER in raw:
-            continue
-        yield lineno, raw
+    yield from filtered(source(path, filters), filters, suffix in TEXT_SUFFIXES)
 
 
-def scan_file(path: Path, rules: list[dict], allow_docx: bool) -> list[dict]:
+def scan_file(path: Path, rules: list[dict], allow_docx: bool, filters=Filters(), *, units=None) -> list[dict]:
     hits = []
-    for lineno, text in iter_units(path, allow_docx):
+    if units is None:
+        units = iter_units(path, allow_docx, filters)
+    for lineno, text in units:
         for rule in rules:
             for match in rule["regex"].finditer(text):
                 hits.append({
@@ -159,12 +138,14 @@ MIRROR_ID = "context-mirrored-conclusion"
 CHAIN_ID = "context-empty-promise-chain"
 
 
-def editorial_blocks(path: Path, allow_docx: bool):
+def editorial_blocks(path: Path, allow_docx: bool, filters=Filters(), *, units=None):
     """Group continuous prose; headings, quote blocks, code and ignored lines are boundaries."""
-    is_docx = path.suffix.lower() == ".docx"
+    paragraphs = path.suffix.lower() not in TEXT_SUFFIXES
+    if units is None:
+        units = iter_units(path, allow_docx, filters)
     block = []
-    for lineno, text in iter_units(path, allow_docx):
-        if (block and lineno != block[-1][0] + 1) or is_docx:
+    for lineno, text in units:
+        if (block and lineno != block[-1][0] + 1) or paragraphs:
             if block:
                 yield block
             block = []
@@ -184,10 +165,10 @@ def editorial_blocks(path: Path, allow_docx: bool):
         yield block
 
 
-def review_file(path: Path, allowed_categories: set[str], allow_docx: bool) -> list[dict]:
+def review_file(path: Path, allowed_categories: set[str], allow_docx: bool, filters=Filters(), *, units=None) -> list[dict]:
     """Review rhetoric with neighboring evidence, without assigning authorship."""
     hits = []
-    for block in editorial_blocks(path, allow_docx):
+    for block in editorial_blocks(path, allow_docx, filters, units=units):
         raw = "\n".join(text for _, text in block)
         # Ignore words inside quoted examples or code but preserve the original coordinates.
         visible = QUOTE_OR_INLINE_CODE.sub(lambda m: " " * len(m[0]), raw)
@@ -273,6 +254,10 @@ def main(argv: list[str] | None = None) -> int:
                         help="只报告该级别及以上，默认 low")
     parser.add_argument("--category", action="append", help="只扫描指定分类 id，可重复")
     parser.add_argument("--json", action="store_true", help="输出 JSON")
+    parser.add_argument("--config", type=Path, help="项目词表及白名单 JSON")
+    parser.add_argument("--exclude-quotes", action="store_true", help="略过引号内容和引用块")
+    parser.add_argument("--exclude-code", action="store_true", help="略过行内代码及 HTML 代码块")
+    parser.add_argument("--exclude-references", action="store_true", help="略过参考文献章节")
     parser.add_argument("--no-docx", action="store_true", help="不扫描 .docx")
     parser.add_argument("--fail-on", choices=["high", "medium", "low", "none"], default="high",
                         help="命中到该级别时返回退出码 1，默认 high")
@@ -281,29 +266,44 @@ def main(argv: list[str] | None = None) -> int:
     try:
         categories = load_categories()
         validate(categories)
-    except LexiconError as exc:
+        allowed, ignored, custom = project_config(args.config)
+    except (LexiconError, ValueError, OSError) as exc:
         print(exc, file=sys.stderr)
-        return 1
+        return 2
 
     labels = {c["id"]: c["name"] for c in categories}
+    if custom:
+        labels["custom"] = "项目词表"
     wanted = set(args.category or labels)
     unknown = wanted - labels.keys()
     if unknown:
         print(f"未知分类 id：{', '.join(sorted(unknown))}", file=sys.stderr)
         return 1
-    if args.profile == "lexicon":
-        selected = {labels[category] for category in wanted}
-        rules = [r for r in load_rules() if r["category"] in selected]
-
+    selected = {labels[category] for category in wanted}
+    rules = [r for r in load_rules() if r["category"] in selected] if args.profile == "lexicon" else []
+    if "custom" in wanted:
+        rules.extend(custom)
+    filters = Filters(args.exclude_quotes, args.exclude_code, args.exclude_references, allowed)
     threshold = SEVERITY_RANK[args.min_severity]
     allow_docx = not args.no_docx
     all_hits = []
+    failed = False
     for path in iter_files(args.targets, allow_docx=allow_docx):
-        if args.profile == "lexicon":
-            hits = scan_file(path, rules, allow_docx=allow_docx)
-        else:
-            hits = review_file(path, wanted, allow_docx=allow_docx)
-        all_hits.extend(h for h in hits if SEVERITY_RANK[h["severity"]] <= threshold)
+        try:
+            units = list(iter_units(path, allow_docx, filters))
+        except Exception as exc:
+            print(f"{path} 读取失败：{exc}", file=sys.stderr)
+            failed = True
+            continue
+        hits = scan_file(path, rules, allow_docx, units=units) if rules else []
+        if args.profile == "editorial":
+            hits.extend(review_file(path, wanted, allow_docx, units=units))
+        position = PAGED.get(path.suffix.lower())
+        for hit in hits:
+            if position:
+                hit[position] = hit["line"]
+            if hit["id"] not in ignored and SEVERITY_RANK[hit["severity"]] <= threshold:
+                all_hits.append(hit)
 
     all_hits.sort(key=lambda h: (h["file"], h["line"], h["column"]))
 
@@ -311,15 +311,18 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(all_hits, ensure_ascii=False, indent=2))
     else:
         for hit in all_hits:
-            print(f"{hit['file']}:{hit['line']}:{hit['column']} "
+            where = "幻灯片" if "slide" in hit else "页" if "page" in hit else ""
+            print(f"{hit['file']}:{where}{hit['line']}:{hit['column']} "
                   f"[{hit['severity']}] {hit['category']} · {hit['display']}")
             print(f"    {hit['match']} ← {hit['why']}")
         if all_hits:
             by_sev = {s: sum(1 for h in all_hits if h["severity"] == s) for s in SEVERITY_RANK}
             print(f"\n共 {len(all_hits)} 处：高 {by_sev['high']} · 中 {by_sev['medium']} · 低 {by_sev['low']}")
-        else:
+        elif not failed:
             print("没有命中。")
 
+    if failed:
+        return 2
     if args.fail_on != "none":
         barrier = SEVERITY_RANK[args.fail_on]
         if any(SEVERITY_RANK[h["severity"]] <= barrier for h in all_hits):
