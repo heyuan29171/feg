@@ -27,6 +27,51 @@ class FormatTests(unittest.TestCase):
         self.assertEqual(result, status, err.getvalue())
         return json.loads(out.getvalue() or "[]")
 
+    @unittest.skipUnless(find_spec("docx"), "install python-docx")
+    def test_word_tables_and_shared_stories(self):
+        from docx import Document
+        doc = Document()
+        phrase = "值得注意的是"
+        doc.add_paragraph("  " + phrase)
+        table = doc.add_table(rows=1, cols=2)
+        merged = table.cell(0, 0).merge(table.cell(0, 1))
+        merged.text = phrase
+        merged.add_table(rows=1, cols=1).cell(0, 0).text = phrase
+        doc.add_paragraph(phrase, style="Quote")
+        doc.add_paragraph("参考文献")
+        doc.add_paragraph(phrase)
+        doc.sections[0].header.paragraphs[0].text = phrase
+        doc.sections[0].footer.paragraphs[0].text = phrase
+        doc.add_section()
+        path = self.path / "sample.docx"
+        doc.save(path)
+        hits = self.cli(path, "--exclude-quotes", "--exclude-references")
+        self.assertEqual([x["part"] for x in hits], ["body"]*3+["header", "footer"])
+        self.assertEqual([x["in_table"] for x in hits], [False, True, True, False, False])
+        self.assertEqual(hits[0]["column"], 3)
+        self.assertEqual(hits[3]["paragraph"], 1)
+        self.assertEqual(len(self.cli(path)), 7)
+        self.cli(path, "--no-docx", status=2)
+
+    def test_decode_and_invalid_targets(self):
+        path = self.path / "legacy.txt"
+        phrase = "值得注意的是"
+        path.write_text(phrase, encoding="gb18030")
+        self.cli(path, status=2)
+        self.assertEqual(len(self.cli(path, "--encoding", "gb18030")), 1)
+        path.write_text(phrase, encoding="utf-16")
+        self.assertEqual(len(self.cli(path)), 1)
+        self.assertEqual(len(self.cli(path, str(self.path))), 1)
+        self.assertEqual(len(self.cli(path, str(self.path / "missing.md"), status=2)), 1)
+        binary = self.path / "unsupported.bin"
+        binary.write_bytes(b"binary")
+        self.cli(binary, status=2)
+        (self.path / "~$locked.docx").write_bytes(b"lock file")
+        self.assertEqual(len(self.cli(self.path)), 1)
+        empty = self.path / "empty"
+        empty.mkdir()
+        self.cli(empty, status=2)
+
     def test_html(self):
         path = self.path / "test.HTML"
         path.write_text("""

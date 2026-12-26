@@ -127,24 +127,62 @@ def pdf_pages(path):
             raise ValueError("PDF 没有可提取的文字，图片扫描件请先做 OCR")
 
 
-def source(path, filters):
+def word_units(path, filters, positions=None):
+    """Scan XML paragraphs once, including merged/nested cells and shared headers."""
+    try:
+        from docx import Document
+        from docx.oxml.ns import qn
+        from docx.opc.constants import RELATIONSHIP_TYPE as RT
+        from docx.text.paragraph import Paragraph
+    except ImportError as exc:
+        raise ValueError("请先安装 python-docx 读取 Word 文件") from exc
+    doc = Document(str(path))
+    stories = [("body", doc.element.body)]
+    seen = set()
+    types = {RT.HEADER: "header", RT.FOOTER: "footer"}
+    for ref in doc.element.body.iter(qn("w:headerReference"), qn("w:footerReference")):
+        rel = doc.part.rels[ref.get(qn("r:id"))]
+        if rel.is_external or rel.reltype not in types:
+            raise ValueError("无效的页眉或页脚引用")
+        part = rel.target_part
+        if part.partname not in seen:
+            seen.add(part.partname)
+            stories.append((types[rel.reltype], part.element))
+    number = 0
+    for kind, root in stories:
+        def paragraphs():
+            nonlocal number
+            for index, node in enumerate(root.iter(qn("w:p")), 1):
+                number += 1
+                if any(p.tag in (qn("w:del"), qn("w:moveFrom")) for p in node.iterancestors()):
+                    continue
+                para = Paragraph(node, doc)
+                style = (para.style.name if para.style else "").lower()
+                if (filters.quotes and "quote" in style) or (filters.code and "code" in style):
+                    continue
+                if positions is not None:
+                    positions[number] = {"part": kind, "paragraph": index,
+                                         "in_table": next(node.iterancestors(qn("w:tc")), None) is not None}
+                yield number, para.text
+        # References in the body must not suppress headers or footers.
+        yield from filtered(paragraphs(), filters, False)
+
+
+def source(path, filters, encoding="auto"):
     suffix = path.suffix.lower()
     if suffix == ".pptx":
         yield from slides(path)
     elif suffix == ".pdf":
         yield from pdf_pages(path)
     elif suffix == ".docx":
-        try:
-            from docx import Document
-        except ImportError as exc:
-            raise ValueError("请先安装 python-docx 读取 Word 文件") from exc
-        for number, para in enumerate(Document(str(path)).paragraphs, 1):
-            style = (para.style.name if para.style else "").lower()
-            if (filters.quotes and "quote" in style) or (filters.code and "code" in style):
-                continue
-            yield number, para.text.strip()
+        yield from word_units(path, filters)
     else:
-        raw = path.read_text(encoding="utf-8-sig", errors="replace")
+        data = path.read_bytes()
+        if encoding == "auto":
+            encoding = "utf-16" if data.startswith((b"\xff\xfe", b"\xfe\xff")) else "utf-8-sig"
+        raw = data.decode(encoding)
+        if "\x00" in raw:
+            raise ValueError("含空字符，请检查文件格式和编码")
         if suffix in {".html", ".htm"}:
             html = VisibleHTML(filters)
             html.feed(raw)

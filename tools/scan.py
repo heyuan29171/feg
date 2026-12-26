@@ -17,7 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from documents import Filters, PAGED, SPECIAL, source, filtered
+from documents import Filters, PAGED, SPECIAL, source, filtered, word_units
 from project import project_config
 from build import LexiconError, load_categories, validate  # noqa: E402
 
@@ -44,13 +44,18 @@ def load_rules() -> list[dict]:
     return rules
 
 
-def iter_files(targets: list[str], allow_docx: bool):
+def iter_files(targets: list[str], allow_docx: bool, errors=None):
+    def report(message):
+        print(message, file=sys.stderr)
+        if errors is not None:
+            errors.append(message)
+
     for target in targets:
         path = Path(target)
         if path.is_dir():
             for child in sorted(path.rglob("*")):
                 relative_parts = child.relative_to(path).parts
-                if not child.is_file() or any(part.casefold() in SKIP_DIRS for part in relative_parts):
+                if child.is_symlink() or child.name.startswith("~$") or not child.is_file() or any(part.casefold() in SKIP_DIRS for part in relative_parts):
                     continue
                 if child.suffix.lower() == ".docx":
                     if allow_docx:
@@ -65,16 +70,18 @@ def iter_files(targets: list[str], allow_docx: bool):
             elif suffix in SUPPORTED:
                 yield path
             else:
-                print(f"跳过不支持的文件类型：{target}", file=sys.stderr)
+                report(f"不支持的文件类型：{target}")
         else:
-            print(f"跳过不存在的路径：{target}", file=sys.stderr)
+            report(f"路径不存在：{target}")
 
 
-def iter_units(path: Path, allow_docx: bool, filters=Filters()):
+def iter_units(path: Path, allow_docx: bool, filters=Filters(), *, encoding="auto", positions=None):
     suffix = path.suffix.lower()
-    if suffix == ".docx" and not allow_docx:
+    if suffix == ".docx":
+        if allow_docx:
+            yield from word_units(path, filters, positions)
         return
-    yield from filtered(source(path, filters), filters, suffix in TEXT_SUFFIXES)
+    yield from filtered(source(path, filters, encoding), filters, suffix in TEXT_SUFFIXES)
 
 
 def scan_file(path: Path, rules: list[dict], allow_docx: bool, filters=Filters(), *, units=None) -> list[dict]:
@@ -258,10 +265,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--exclude-quotes", action="store_true", help="略过引号内容和引用块")
     parser.add_argument("--exclude-code", action="store_true", help="略过行内代码及 HTML 代码块")
     parser.add_argument("--exclude-references", action="store_true", help="略过参考文献章节")
+    parser.add_argument("--encoding", choices=("auto", "utf-8-sig", "utf-16", "gb18030"), default="auto",
+                        help="文本及 HTML 编码，默认 UTF-8 或带 BOM 的 UTF-16")
     parser.add_argument("--no-docx", action="store_true", help="不扫描 .docx")
     parser.add_argument("--fail-on", choices=["high", "medium", "low", "none"], default="high",
                         help="命中到该级别时返回退出码 1，默认 high")
-    args = parser.parse_args(argv)
+    args = parser.parse_intermixed_args(argv)
 
     try:
         categories = load_categories()
@@ -288,9 +297,16 @@ def main(argv: list[str] | None = None) -> int:
     allow_docx = not args.no_docx
     all_hits = []
     failed = False
-    for path in iter_files(args.targets, allow_docx=allow_docx):
+    errors = []
+    visited = set()
+    for path in iter_files(args.targets, allow_docx=allow_docx, errors=errors):
+        positions = {}
         try:
-            units = list(iter_units(path, allow_docx, filters))
+            resolved = path.resolve()
+            if resolved in visited:
+                continue
+            visited.add(resolved)
+            units = list(iter_units(path, allow_docx, filters, encoding=args.encoding, positions=positions))
         except Exception as exc:
             print(f"{path} 读取失败：{exc}", file=sys.stderr)
             failed = True
@@ -302,9 +318,14 @@ def main(argv: list[str] | None = None) -> int:
         for hit in hits:
             if position:
                 hit[position] = hit["line"]
+            if positions:
+                hit.update(positions[hit["line"]])
             if hit["id"] not in ignored and SEVERITY_RANK[hit["severity"]] <= threshold:
                 all_hits.append(hit)
 
+    if not visited and not errors:
+        print("没有可扫描的文件，请核对路径、格式和排除选项。", file=sys.stderr)
+    failed = failed or bool(errors) or not visited
     all_hits.sort(key=lambda h: (h["file"], h["line"], h["column"]))
 
     if args.json:
@@ -312,7 +333,12 @@ def main(argv: list[str] | None = None) -> int:
     else:
         for hit in all_hits:
             where = "幻灯片" if "slide" in hit else "页" if "page" in hit else ""
-            print(f"{hit['file']}:{where}{hit['line']}:{hit['column']} "
+            number = hit["line"]
+            if "part" in hit:
+                where = {"body": "正文", "header": "页眉", "footer": "页脚"}[hit["part"]]
+                where += "表格段落" if hit["in_table"] else "段落"
+                number = hit["paragraph"]
+            print(f"{hit['file']}:{where}{number}:{hit['column']} "
                   f"[{hit['severity']}] {hit['category']} · {hit['display']}")
             print(f"    {hit['match']} ← {hit['why']}")
         if all_hits:

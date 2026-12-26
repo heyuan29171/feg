@@ -70,8 +70,10 @@ python tools/scan.py 论文.pdf --exclude-references
 python tools/scan.py 文稿.md --exclude-quotes --exclude-code --config feg.json
 ```
 
-HTML 和 PPTX 只用 Python 标准库。PDF 另装 `pypdf`，Word 另装 `python-docx`。图片里的文字请先用 OCR 提取。读文件失败或配置无效时，命令返回 2，错误写入标准错误流。
+HTML 和 PPTX 只用 Python 标准库。PDF 另装 `pypdf`，Word 另装 `python-docx>=1.1`。图片里的文字请先用 OCR 提取。读文件失败或配置无效时，命令返回 2，错误写入标准错误流。
 
+- DOCX 扫描正文、表格、页眉和页脚。合并单元格按实际段落读取，共用页眉页脚只扫描一次。JSON 的 `part` 表示正文、页眉或页脚，`paragraph` 是该部分内的段落序号，`in_table` 标记表格内文字。段落序号包含空段落，和排版后的页码不同。
+- 纯文本和 HTML 默认按 UTF-8 或带 BOM 的 UTF-16 读取。旧版 Windows 导出的中文文件如出现解码错误，可加 `--encoding gb18030`。输入路径不存在、明确指定的文件格式不支持或没有可扫描文件时返回 2。重复传入同一路径只扫描一次。扫描目录时跳过符号链接和 Office 临时文件。
 - HTML 读取静态正文，按文本块起始行定位。会跳过脚本、样式、模板和常见隐藏标签。页面依赖脚本或外部样式时，结果可能与浏览器显示不同。
 - PPTX 按放映顺序读取文本框和表格，略过演讲备注。JSON 的 `slide` 表示幻灯片序号。
 - PDF 按提取出的文本行扫描，JSON 的 `page` 表示页码。分栏和断行可能影响匹配。PPTX 和 PDF 的列号均相对于当前文本行。

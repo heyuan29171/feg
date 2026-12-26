@@ -1,6 +1,6 @@
 # feg 词条目录
 
-> feg v0.2.0 · 17 类 · 267 条。由 `lexicon/` 生成，不要手改。
+> feg v0.2.1 · 17 类 · 267 条。由 `lexicon/` 生成，不要手改。
 
 ## 连接过渡（zh-connective）
 
